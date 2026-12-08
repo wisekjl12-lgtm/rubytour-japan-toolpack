@@ -784,6 +784,13 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
   paint();
   if(idx > 0){
     setTimeout(function(){ go(idx, false); }, 60);
+    if(m){
+      setTimeout(function(){
+        var el = document.getElementById("book");
+        var top = el.getBoundingClientRect().top + window.pageYOffset - 64;
+        window.scrollTo({ top: top, behavior: "auto" });
+      }, 180);
+    }
   }
   try{ if(!/#p\d+/.test(location.hash)) history.replaceState(null, "", "#p1"); }catch(e){}
 })();
