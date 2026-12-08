@@ -651,10 +651,20 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
     if(idx + 1 < PAGES){ var pre = new Image(); pre.src = src(idx+1); }
   }
 
+  var lock = 0;
   function go(i, smooth){
     i = Math.max(0, Math.min(PAGES-1, i));
     var el = slides[i];
-    track.scrollTo({ left: el.offsetLeft - track.offsetLeft, behavior: smooth === false ? "auto" : "smooth" });
+    var left = el.offsetLeft - track.offsetLeft;
+    lock = Date.now() + (smooth === false ? 300 : 800);
+    if(smooth === false){
+      var prev = track.style.scrollBehavior;
+      track.style.scrollBehavior = "auto";
+      track.scrollLeft = left;
+      track.style.scrollBehavior = prev;
+    }else{
+      track.scrollTo({ left: left, behavior: "smooth" });
+    }
     idx = i;
     paint();
   }
@@ -664,7 +674,7 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
 
   var ticking = false;
   track.addEventListener("scroll", function(){
-    if(ticking || bookEl.classList.contains("is-stack")) return;
+    if(ticking || Date.now() < lock || bookEl.classList.contains("is-stack")) return;
     ticking = true;
     requestAnimationFrame(function(){
       var sl = track.scrollLeft, best = 0, bd = 1e9;
@@ -783,7 +793,7 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
   }
   paint();
   if(idx > 0){
-    setTimeout(function(){ go(idx, false); }, 60);
+    setTimeout(function(){ go(idx, false); }, 220);
     if(m){
       setTimeout(function(){
         var el = document.getElementById("book");
