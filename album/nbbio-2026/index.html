@@ -160,13 +160,16 @@ section[id],article[id]{scroll-margin-top:calc(var(--bar) + env(safe-area-inset-
 .cover-place{font-size:16px;color:var(--ink-2);letter-spacing:.02em;margin:0}
 .scroll{
   display:inline-flex;align-items:center;gap:8px;
-  margin:30px 0 26px;padding:11px 20px;border-radius:999px;
+  margin:30px 0 14px;padding:11px 20px;border-radius:999px;
   border:1px solid var(--line-2);background:var(--card);
   font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;
 }
 .scroll svg{width:15px;height:15px;animation:bob 1.9s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.scroll svg{animation:none}}
+.cover-hint{
+  margin:0 0 26px;font-size:13px;color:var(--ink-3);letter-spacing:-.005em;
+}
 
 /* ── PART 구분면 ────────────────────────────────────── */
 .part{
@@ -242,15 +245,7 @@ section[id],article[id]{scroll-margin-top:calc(var(--bar) + env(safe-area-inset-
 .ph figcaption::before{
   content:"–";color:var(--line-2);font-size:13px;line-height:1.85;
 }
-.ph-tip{
-  position:absolute;right:10px;bottom:10px;
-  background:rgba(30,24,20,.62);color:#fff;border-radius:999px;
-  padding:5px 10px;font-size:11.5px;font-weight:600;letter-spacing:.02em;
-  display:inline-flex;align-items:center;gap:4px;
-  opacity:0;transition:opacity .4s ease;
-}
-.ph-btn.seen .ph-tip{opacity:1}
-@media (hover:none){.ph-tip{opacity:.92}}
+.ph-tip{display:none}
 
 /* 모바일: 사진은 화면 폭 그대로 */
 @media (max-width:639px){
@@ -434,6 +429,7 @@ footer .f-mark{font-size:10px;letter-spacing:.26em;color:var(--ink-3)}
         사진 보러 내려가기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>
       </a>
+      <p class="cover-hint rv">아래로 쓱 내리면 사진이 한 장씩 이어집니다 · 사진을 누르면 크게 볼 수 있어요</p>
     </div>
   </section>
 
@@ -922,10 +918,6 @@ footer .f-mark{font-size:10px;letter-spacing:.26em;color:var(--ink-3)}
     }
   }, {passive:true});
 
-  /* ── 이미지 로드 후 '크게 보기' 안내 배지 ─────────── */
-  Array.prototype.forEach.call(document.querySelectorAll(".ph-btn"), function(btn){
-    setTimeout(function(){ btn.classList.add("seen"); }, 900);
-  });
 })();
 </script>
 </body>
