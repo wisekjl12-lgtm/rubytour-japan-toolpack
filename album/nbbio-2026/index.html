@@ -279,7 +279,7 @@ a{color:inherit}
   border-top:1px solid var(--line);
 }
 .cta h2{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 8px}
-.cta p{margin:0 0 22px;color:var(--ink-2);font-size:14.5px}
+.cta p{margin:0 0 22px;color:var(--ink-2);font-size:14.5px;text-wrap:balance}
 .cta-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .cta-actions .btn{min-width:150px}
 
@@ -338,7 +338,7 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
   :root{--bar:56px}
   .hero{padding:18px 14px 4px}
   .hero-cover{margin-bottom:22px}
-  .hero-actions .btn{flex:1 1 44%;min-width:0;padding:13px 10px}
+  .hero-actions .btn{flex:1 1 44%;min-width:0;padding:13px 10px;font-size:13.5px;white-space:nowrap}
   .nav{width:38px;height:38px}
   .nav.prev{left:6px}
   .nav.next{right:6px}
@@ -348,6 +348,7 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
   .section-head h2{font-size:19px}
   .thumbs{padding:10px 14px 4px;gap:6px}
   .thumb{width:60px}
+  .cta p{font-size:13.5px}
   .cta-actions .btn{flex:1 1 100%}
 }
 @media (min-width:900px){
@@ -414,7 +415,7 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
         고화질 PDF
       </a>
     </div>
-    <p class="hero-hint">좌우로 넘기며 한 장씩 · 사진을 누르면 크게 볼 수 있어요</p>
+    <p class="hero-hint">좌우로 넘기고, 사진을 누르면 크게 볼 수 있어요</p>
   </section>
 
   <!-- ── 포토북 ──────────────────────────────────── -->
@@ -486,7 +487,7 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
   <!-- ── 하단 CTA ────────────────────────────────── -->
   <section class="cta">
     <h2>함께 봐도 좋은 사진들</h2>
-    <p>링크를 그대로 보내면 카카오톡에서 바로 열립니다.<br>인쇄용 고화질 파일도 함께 받아 두세요.</p>
+    <p>링크만 보내면 카카오톡에서 바로 열립니다.<br>인쇄용 고화질 파일도 함께 받아 두세요.</p>
     <div class="cta-actions">
       <button class="btn btn-solid" type="button" data-share>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0 4 4m-4-4L8 7"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
@@ -763,6 +764,13 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
   }, {passive:true});
 
   /* ── 해시로 페이지 열기 ──────────────────────── */
+  /* 백그라운드 프리페치 — 스와이프할 때 빈 화면이 없도록 */
+  function prefetchAll(){
+    for(var i=1;i<PAGES;i++){ var im = new Image(); im.src = src(i); }
+  }
+  if(document.readyState === "complete") setTimeout(prefetchAll, 1200);
+  else window.addEventListener("load", function(){ setTimeout(prefetchAll, 1200); });
+
   var m = /#p(\d+)/.exec(location.hash);
   if(m){
     var n = parseInt(m[1],10) - 1;
