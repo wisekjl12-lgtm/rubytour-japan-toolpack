@@ -305,6 +305,7 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
 .lb-btn{
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#F3EDE3;
   border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  white-space:nowrap;
 }
 .lb-btn:hover{background:rgba(255,255,255,.18)}
 .lb-stage{
@@ -354,6 +355,10 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
 @media (min-width:900px){
   .slide{padding:0 64px}
   .track{padding:6px 0 14px}
+}
+@media (max-width:520px){
+  .lb-hint{display:none}
+  .lb-foot{justify-content:space-between}
 }
 @media (min-width:761px){
   .lb-stage img{width:auto;max-width:100%;max-height:calc(100vh - 140px);height:auto}
