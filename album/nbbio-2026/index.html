@@ -74,9 +74,9 @@ a{color:inherit}
 /* ── 상단 바 ───────────────────────────────────────── */
 .bar{
   position:sticky;top:0;z-index:40;
-  background:rgba(247,243,234,.9);
-  -webkit-backdrop-filter:saturate(160%) blur(14px);
-  backdrop-filter:saturate(160%) blur(14px);
+  background:rgba(247,243,234,.97);
+  -webkit-backdrop-filter:saturate(140%) blur(8px);
+  backdrop-filter:saturate(140%) blur(8px);
   border-bottom:1px solid var(--line);
   padding-top:env(safe-area-inset-top);
 }
@@ -353,6 +353,10 @@ footer .f-mark{font-family:var(--mono);letter-spacing:.22em;font-size:10.5px;col
 @media (min-width:900px){
   .slide{padding:0 64px}
   .track{padding:6px 0 14px}
+}
+@media (min-width:761px){
+  .lb-stage img{width:auto;max-width:100%;max-height:calc(100vh - 140px);height:auto}
+  .lb.zoom .lb-stage img{width:auto;height:190vh;max-width:none;max-height:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
