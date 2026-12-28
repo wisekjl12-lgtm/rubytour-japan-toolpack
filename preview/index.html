@@ -1,0 +1,1563 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>루비투어 (RUBY TOUR) — 가족·친구 취향 소규모 여행 전문</title>
+  <meta name="description" content="루비투어는 가족 투어와 친구들과의 취향 여행을 위한 소규모 테마 여행 전문 온라인 여행사입니다. 미술관·정원·온천·인문학 맞춤 코스와 장가계·튀르키예·골프 라운딩까지, 카카오톡 1:1 상담으로 일정과 견적을 안내해 드립니다.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="루비투어 (RUBY TOUR) — 가족·친구 취향 소규모 여행">
+  <meta property="og:description" content="미술관·정원·온천·인문학까지, 좋아하는 테마로 4~12인 소규모 맞춤 여행. 카카오톡 1:1로 무료 상담하세요.">
+  <meta property="og:image" content="assets/og_cover.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============ SVG ICON SPRITE (Lucide-style, stroke 1.8) ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.91 5.81a2 2 0 0 1-1.28 1.28L3 12l5.81 1.91a2 2 0 0 1 1.28 1.28L12 21l1.91-5.81a2 2 0 0 1 1.28-1.28L21 12l-5.81-1.91a2 2 0 0 1-1.28-1.28L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+    <symbol id="i-golf" viewBox="0 0 24 24"><path d="M12 22V4"/><path d="M12 4c2.5 1.2 4.5 1.8 7 1.5-.7 2.7-2.4 4.4-7 4.5"/><circle cx="6.5" cy="19.5" r="1.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 440 220"><path d="M4 196 C 92 138 148 142 214 96 S 336 34 436 46" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="1.6" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="214" cy="96" r="4.5" fill="rgba(255,255,255,.55)"/><circle cx="436" cy="46" r="8" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><circle cx="4" cy="196" r="5" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="루비투어 홈으로 이동">
+        <span class="brand-mark"><img src="assets/logo_mark.png" alt="" width="40" height="40"></span>
+        <span class="brand-text"><strong>루비투어</strong><small>RUBY TOUR</small></span>
+      </a>
+
+      <nav class="gnav" aria-label="주요 메뉴">
+        <ul class="gnav-list">
+          <li class="gnav-item"><a href="#/" data-nav="/">홈</a></li>
+          <li class="gnav-item has-drop">
+            <a href="#/about" data-nav="/about">루비투어 소개 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+            <div class="drop" role="menu">
+              <a href="#/about?focus=story">브랜드 스토리</a>
+              <a href="#/about?focus=process">맞춤 여행 안내</a>
+              <a href="#/about?focus=online">온라인 전문 여행사</a>
+              <a href="#/about?focus=business">사업자 정보</a>
+            </div>
+          </li>
+          <li class="gnav-item has-drop">
+            <a href="#/tours" data-nav="/tours">소규모 투어 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+            <div class="drop" role="menu">
+              <a href="#/tours?theme=art">미술관·아트</a>
+              <a href="#/tours?theme=garden">정원·인문학</a>
+              <a href="#/tours?theme=onsen">온천·힐링</a>
+              <a href="#/tours?theme=family">가족·친구</a>
+              <a href="#/tours?theme=zhangjiajie">장가계 4박5일</a>
+              <a href="#/tours?theme=turkey">튀르키예 9·10일</a>
+              <a href="#/tours?theme=golf">골프 라운딩</a>
+            </div>
+          </li>
+          <li class="gnav-item"><a href="#/fullpack" data-nav="/fullpack">무료 여행 풀팩</a></li>
+          <li class="gnav-item"><a href="#/magazine" data-nav="/magazine">여행 매거진</a></li>
+          <li class="gnav-item"><a href="#/contact" data-nav="/contact">카톡 1:1 상담</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="#/auth" data-nav="/auth">로그인</a>
+        <a class="btn btn--kakao btn--sm header-kakao" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 상담하기">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+          <span class="hk-full">카카오톡 1:1 상담</span><span class="hk-short">카톡 상담</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar" id="scrollProgressBar"></span></div>
+  </header>
+
+  <!-- ============ MOBILE DRAWER ============ -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="모바일 메뉴">
+    <div class="drawer-head">
+      <a class="brand" href="#/" aria-label="루비투어 홈으로 이동">
+        <span class="brand-mark"><img src="assets/logo_mark.png" alt="" width="36" height="36"></span>
+        <span class="brand-text"><strong>루비투어</strong><small>RUBY TOUR</small></span>
+      </a>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="메뉴 닫기">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="모바일 주요 메뉴">
+      <a href="#/" data-nav="/">홈</a>
+      <a href="#/about" data-nav="/about">루비투어 소개</a>
+      <a href="#/tours" data-nav="/tours">소규모 투어</a>
+      <div class="drawer-themes" aria-label="테마 바로가기">
+        <a href="#/tours?theme=art"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-palette"/></svg>미술관·아트</a>
+        <a href="#/tours?theme=garden"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-leaf"/></svg>정원·인문학</a>
+        <a href="#/tours?theme=onsen"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-waves"/></svg>온천·힐링</a>
+        <a href="#/tours?theme=family"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-heart"/></svg>가족·친구</a>
+        <a href="#/tours?theme=zhangjiajie"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-landmark"/></svg>장가계</a>
+        <a href="#/tours?theme=turkey"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-globe"/></svg>튀르키예</a>
+        <a href="#/tours?theme=golf"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-golf"/></svg>골프 라운딩</a>
+      </div>
+      <a href="#/fullpack" data-nav="/fullpack">무료 여행 풀팩</a>
+      <a href="#/magazine" data-nav="/magazine">여행 매거진</a>
+      <a href="#/contact" data-nav="/contact">카톡 1:1 상담</a>
+      <a href="#/auth" data-nav="/auth">로그인 / 회원가입</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn--kakao btn--block" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기
+      </a>
+      <p class="drawer-legal"><a href="#/terms">이용약관</a><span aria-hidden="true">·</span><a href="#/privacy">개인정보 처리방침</a></p>
+      <p class="drawer-note">카카오톡 채널 '루비투어' · 연중무휴 1:1 접수</p>
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <!-- ===================================================== -->
+    <!-- PAGE 1 : HOME                                         -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-home" data-route="/" aria-label="홈">
+
+      <!-- 01 HERO -->
+      <div class="hero">
+        <div class="hero-ambient" aria-hidden="true">
+          <span class="hero-blob hero-blob--cream" data-parallax data-p-y="38" data-p-x="-20"></span>
+          <span class="hero-blob hero-blob--ruby" data-parallax data-p-y="-30" data-p-x="16"></span>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>가족 투어 · 친구들과 취향 여행</p>
+            <h1>가족과 친구끼리,<br><span class="hl">취향대로</span> 떠나는<br>소규모 테마 여행</h1>
+            <p class="hero-sub">미술관·정원·온천·인문학까지. 좋아하는 테마로 4~12인만 오붓하게 — 소규모 여행 전문 온라인 여행사 루비투어가 카카오톡 1:1 상담으로 일정과 견적을 맞춰 드립니다.</p>
+            <div class="hero-actions">
+              <a class="btn btn--kakao btn--lg" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기
+              </a>
+              <a class="btn btn--ghost btn--lg" href="#/contact">
+                <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>내 상담 카드 만들기
+              </a>
+            </div>
+            <ul class="hero-points">
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>4~12인 소규모 맞춤</li>
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>쇼핑 강요 없는 코스</li>
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>카톡 1:1 연중무휴 접수</li>
+            </ul>
+          </div>
+          <div class="hero-visual">
+            <figure class="hero-photo" data-parallax data-p-rot="0.5" data-p-y="-6">
+              <img src="assets/hero_kamo.jpg" alt="교토 가모가와 강변의 아침 산책로" width="1400" height="1120" fetchpriority="high" data-parallax data-p-y="20" data-p-scale="1.12">
+            </figure>
+            <div class="hero-badge" data-parallax data-p-y="-14" data-p-x="6"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-users"/></svg>4~12인 소규모</div>
+            <div class="hero-note" data-parallax data-p-y="12" data-p-x="-8">
+              <span class="hero-note-icon" aria-hidden="true"><svg class="icon"><use href="#i-leaf"/></svg></span>
+              <div><small>오늘의 테마 · 정원·인문학</small><strong>교토 가모가와 아침 산책</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 TRUST BENTO -->
+      <section class="section section--tight" aria-labelledby="trustTitle">
+        <div class="container">
+          <div class="sec-head sec-head--center">
+            <div>
+              <p class="eyebrow">WHY RUBY TOUR</p>
+              <h2 class="sec-title" id="trustTitle">온라인 전문 여행사, 루비투어의 <span class="hl">정직한 약속</span></h2>
+              <p class="sec-sub">과장된 숫자 대신, 실제로 지킬 수 있는 네 가지를 약속합니다.</p>
+            </div>
+          </div>
+          <div class="bento">
+            <article class="bento-card reveal">
+              <span class="bento-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+              <span class="bento-no">01</span>
+              <h3>4~12인 소규모 맞춤</h3>
+              <p>한 팀이 오면 한 팀만. 대형 버스 대신 우리 일행의 속도와 체력에 맞춘 일정을 짭니다.</p>
+              <p class="bento-foot"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>가족·친구·동호회 모임</p>
+            </article>
+            <article class="bento-card bento-card--cream reveal">
+              <span class="bento-icon" aria-hidden="true"><svg class="icon"><use href="#i-compass"/></svg></span>
+              <span class="bento-no">02</span>
+              <h3>쇼핑·옵션 강요 없는 코스</h3>
+              <p>미술관·정원·온천·인문학 등 취향 테마로 일정을 설계합니다. 쇼핑 일정이 있는 코스는 유무를 나눠 비교해 안내해요.</p>
+              <p class="bento-foot"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>투명한 항목별 견적</p>
+            </article>
+            <article class="bento-card bento-card--cream reveal">
+              <span class="bento-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+              <span class="bento-no">03</span>
+              <h3>무료 일본·중국 여행 풀팩</h3>
+              <p>환율 계산기, 여행 회화 20문장, 면세·결제 안내를 스마트폰 웹앱으로 무료 제공합니다.</p>
+              <p class="bento-foot"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>회원가입·결제 없음</p>
+            </article>
+            <article class="bento-card reveal">
+              <span class="bento-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+              <span class="bento-no">04</span>
+              <h3>카카오톡 1:1 온라인 상담</h3>
+              <p>매장 방문 없이 카카오톡으로 상담하고, 대화가 기록으로 남아 출발 전까지 다시 확인할 수 있어요.</p>
+              <p class="bento-foot"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>연중무휴 접수 · 회원가입 없음</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 CURATED THEME SHELF -->
+      <section class="section section--cream" aria-labelledby="shelfTitle">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">CURATED THEMES</p>
+              <h2 class="sec-title" id="shelfTitle">취향대로 고르는 <span class="hl">소규모 테마 여행</span></h2>
+              <p class="sec-sub">마음에 닿는 테마를 고르면 그 테마의 코스만 보여드려요. 카드를 누르면 상담 문구가 자동으로 채워집니다.</p>
+            </div>
+            <a class="link-more" href="#/tours">전체 코스 보기<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="shelf">
+            <div class="shelf-tabs" role="tablist" aria-label="테마 선택" id="shelfTabs"></div>
+            <div class="shelf-grid" id="shelfGrid" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 FREE FULLPACK -->
+      <section class="section" aria-labelledby="fpTitle">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">FREE TRAVEL TOOLPACK</p>
+              <h2 class="sec-title" id="fpTitle">출발 전 불안을 줄여 주는 <span class="hl">무료 여행 풀팩</span></h2>
+              <p class="sec-sub">루비투어가 직접 만든 스마트폰 웹앱이에요. 회원가입 없이 링크만 누르면 바로 열립니다.</p>
+            </div>
+            <a class="link-more" href="#/fullpack">풀팩 자세히 보기<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="fp-grid">
+            <article class="fp-card">
+              <a class="fp-img" href="https://wisekjl12-lgtm.github.io/rubytour-japan-toolpack/" target="_blank" rel="noopener" aria-label="일본 여행 풀팩 열기">
+                <img src="assets/fullpack_japan.jpg" alt="루비투어 일본 여행 만능 풀팩 표지" width="900" height="472" loading="lazy">
+              </a>
+              <div class="fp-body">
+                <span class="tag tag--ruby">일본</span>
+                <h3>일본 여행 풀팩</h3>
+                <p>실시간 환율 엔화 계산기, 1/N 할인 계산, 면세 환급 안내, 점원에게 그대로 보여 주는 쇼핑 일본어 20문장.</p>
+                <a class="btn btn--ruby" href="https://wisekjl12-lgtm.github.io/rubytour-japan-toolpack/" target="_blank" rel="noopener">일본 풀팩 무료로 열기<svg class="icon icon--xs" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              </div>
+            </article>
+            <article class="fp-card">
+              <a class="fp-img" href="https://wisekjl12-lgtm.github.io/rubytour-japan-toolpack/china/" target="_blank" rel="noopener" aria-label="중국 여행 풀팩 열기">
+                <img src="assets/fullpack_china.jpg" alt="루비투어 중국 여행 만능 풀팩 표지" width="900" height="472" loading="lazy">
+              </a>
+              <div class="fp-body">
+                <span class="tag tag--ruby">중국</span>
+                <h3>중국 여행 풀팩</h3>
+                <p>실시간 위안화 계산기, 여행 중국어 20문장, 알리페이·고덕지도·파파고 세팅, 보조배터리·로밍 규정까지.</p>
+                <a class="btn btn--ruby" href="https://wisekjl12-lgtm.github.io/rubytour-japan-toolpack/china/" target="_blank" rel="noopener">중국 풀팩 무료로 열기<svg class="icon icon--xs" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              </div>
+            </article>
+          </div>
+          <p class="fp-note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-shield"/></svg>회원가입·결제 없이 스마트폰 브라우저에서 바로 열려요.</p>
+        </div>
+      </section>
+
+      <!-- 05 ZIGZAG WHY -->
+      <section class="section section--cream" aria-labelledby="whyTitle">
+        <div class="container">
+          <div class="sec-head sec-head--center">
+            <div>
+              <p class="eyebrow">ONLINE SPECIALIST</p>
+              <h2 class="sec-title" id="whyTitle">왜 <span class="hl">온라인 전문 여행사</span>일까요?</h2>
+              <p class="sec-sub">매장 대신 카카오톡에서 만나요. 상담부터 준비까지 온라인이라 더 빠르고, 기록이 남습니다.</p>
+            </div>
+          </div>
+          <div class="why-list">
+            <article class="why-row reveal">
+              <figure class="why-photo"><img src="assets/why_rakusuien.jpg" alt="후쿠오카 하카타 라쿠스이엔 정원 입구" width="1200" height="800" loading="lazy" data-parallax data-p-y="20" data-p-scale="1.14"></figure>
+              <div class="why-copy">
+                <p class="why-step">01 · 온라인 1:1 상담</p>
+                <h3>매장 방문 없이, 카톡으로 상담 끝</h3>
+                <p>여행지·인원·시기만 남기면 전담 플래너가 일정과 견적을 정리해 보냅니다. 대화가 기록으로 남아 출발 전까지 다시 확인할 수 있어요.</p>
+                <p class="why-hl"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>온라인 1:1 상담 · 회원가입 없음 · 연중무휴 접수</p>
+              </div>
+            </article>
+            <article class="why-row why-row--rev reveal">
+              <figure class="why-photo"><img src="assets/why_alley.jpg" alt="후쿠오카 요시즈카 골목의 붉은 등불" width="1200" height="800" loading="lazy" data-parallax data-p-y="-20" data-p-scale="1.14"></figure>
+              <div class="why-copy">
+                <p class="why-step">02 · 취향 테마 맞춤 설계</p>
+                <h3>4~12인, 우리 팀만의 속도로</h3>
+                <p>미술관·정원·온천·인문학 중 좋아하는 것을 중심으로 동선을 짭니다. 쇼핑 일정은 넣지 않고 여행의 목적에만 집중해요.</p>
+                <p class="why-hl"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>4~12인 소규모 · 취향 테마 조합 · 쇼핑 강요 없는 일정</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 MAGAZINE PREVIEW -->
+      <section class="section" aria-labelledby="magTitle">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">TRAVEL MAGAZINE</p>
+              <h2 class="sec-title" id="magTitle">숏폼으로 먼저 만나는 <span class="hl">루비투어</span></h2>
+              <p class="sec-sub">유튜브 쇼츠와 인스타그램 릴스에서 숨은 골목과 여행 팁을 짧고 알차게 전해 드립니다.</p>
+            </div>
+            <a class="link-more" href="#/magazine">매거진 전체 보기<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="mag-grid mag-grid--home" id="homeMag"></div>
+        </div>
+      </section>
+
+      <!-- 07 CTA BANNER -->
+      <section class="section section--tight">
+        <div class="container">
+          <div class="cta-banner">
+            <span class="cta-decor cta-decor--glow" aria-hidden="true" data-parallax data-p-y="-26" data-p-x="12"></span>
+            <span class="cta-decor cta-decor--orb" aria-hidden="true" data-parallax data-p-y="20" data-p-x="-14"></span>
+            <svg class="cta-decor cta-decor--route" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"><use href="#i-route"/></svg>
+            <p class="cta-eyebrow">KAKAOTALK 1:1</p>
+            <h2>가족·친구와 함께할 여행,<br>지금 카카오톡으로 물어보세요</h2>
+            <p class="cta-sub">원하는 테마와 여행지, 인원, 시기만 알려주시면 1:1로 맞춤 일정과 견적을 보내드립니다. 상담은 무료예요.</p>
+            <div class="cta-actions">
+              <a class="btn btn--kakao btn--lg" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+              <a class="btn btn--outline-light btn--lg" href="#/contact">맞춤 상담 카드 만들기</a>
+            </div>
+            <p class="cta-note">카카오톡 채널 '루비투어' · 연중무휴 접수</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 2 : ABOUT                                        -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-about" data-route="/about" aria-label="루비투어 소개">
+      <div class="page-hero">
+        <span class="page-hero-orb page-hero-orb--cream" aria-hidden="true" data-parallax data-p-y="24" data-p-x="-12"></span>
+        <span class="page-hero-orb page-hero-orb--ruby" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"></span>
+        <div class="container">
+          <p class="eyebrow eyebrow--center">ABOUT RUBY TOUR</p>
+          <h1>가족의 시간, 친구와의 취향 —<br><span class="hl">작게 떠나야</span> 깊어집니다</h1>
+          <p class="page-hero-sub">루비투어는 가족 투어와 친구들과의 취향 여행을 위한 소규모 테마 여행 전문, 온라인 여행사입니다.</p>
+        </div>
+      </div>
+
+      <!-- STORY -->
+      <section class="section" id="story" aria-labelledby="storyTitle">
+        <div class="container spotlight">
+          <figure class="spotlight-figure">
+            <span class="spotlight-mask">
+              <img src="assets/about_spotlight.jpg" alt="연못에 비친 교토 우지 봉황당의 정원" width="640" height="640" loading="lazy" data-parallax data-p-y="-12" data-p-scale="1.14">
+            </span>
+          </figure>
+          <div class="spotlight-copy">
+            <p class="eyebrow">BRAND STORY</p>
+            <h2 class="sec-title" id="storyTitle">루비투어가 <span class="hl">소규모</span>를 고집하는 이유</h2>
+            <p>깃발을 따라 걷는 큰 패키지 대신, 가족끼리 그리고 친구끼리 오붓하게 떠나는 여행을 만듭니다. 미술관에서 한 작품 앞에 오래 서 있고, 정원의 계절을 천천히 읽고, 온천에 몸을 담그고 나와 저녁을 함께 먹는 시간 — 인원이 적어야 가능한 일들입니다.</p>
+            <ul class="check-list">
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg><span><strong>테마가 먼저</strong> 미술관·정원·온천·인문학 중 좋아하는 것을 중심으로 여정을 짭니다.</span></li>
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg><span><strong>4~12인 소규모</strong> 가족 단위부터 친구·동호회 모임까지, 우리 팀의 속도에 맞춥니다.</span></li>
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg><span><strong>온라인 1:1</strong> 매장 없이 카카오톡으로 상담하고, 모든 안내를 디지털로 챙깁니다.</span></li>
+            </ul>
+            <p class="signature">— 루비투어 드림</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="section section--cream" id="process" aria-labelledby="processTitle">
+        <div class="container">
+          <div class="process">
+            <div class="process-head">
+              <p class="eyebrow">HOW IT WORKS</p>
+              <h2 class="sec-title" id="processTitle">상담부터 출발까지, <span class="hl">4단계</span></h2>
+              <p class="sec-sub">복잡한 절차 없이 카카오톡 1:1 상담만으로 우리 모임에 딱 맞는 여행이 완성됩니다.</p>
+              <ol class="process-nav" id="processNav">
+                <li><a href="#process" data-step="1"><span>01</span>카톡 문의</a></li>
+                <li><a href="#process" data-step="2"><span>02</span>맞춤 코스 제안</a></li>
+                <li><a href="#process" data-step="3"><span>03</span>확인·예약</a></li>
+                <li><a href="#process" data-step="4"><span>04</span>출발 전 풀팩 지원</a></li>
+              </ol>
+            </div>
+            <div class="process-cards">
+              <article class="process-card" data-step="1">
+                <span class="process-no">01</span>
+                <div>
+                  <h3>카톡 문의</h3>
+                  <p>카카오톡 1:1 채팅으로 여행지·인원·시기·취향을 남겨주세요. 상담 카드 생성기로 정리한 문구를 그대로 보내도 좋아요.</p>
+                  <p class="process-note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>회원가입 없음 · 24시간 접수</p>
+                </div>
+              </article>
+              <article class="process-card" data-step="2">
+                <span class="process-no">02</span>
+                <div>
+                  <h3>맞춤 코스 제안</h3>
+                  <p>미술관·정원·온천·인문학 등 취향 테마에 맞춰 4~12인 일정과 투명한 견적을 정리해 보내드립니다.</p>
+                  <p class="process-note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>온라인 1:1 · 항목별 안내</p>
+                </div>
+              </article>
+              <article class="process-card" data-step="3">
+                <span class="process-no">03</span>
+                <div>
+                  <h3>확인·예약</h3>
+                  <p>일정과 조건을 함께 확인한 뒤 예약 절차를 안내해 드립니다. 최종 상품명·가격·출발 조건은 이 단계에서 확정됩니다.</p>
+                  <p class="process-note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>확정 전 다시 한번 확인</p>
+                </div>
+              </article>
+              <article class="process-card" data-step="4">
+                <span class="process-no">04</span>
+                <div>
+                  <h3>출발 전 풀팩 지원</h3>
+                  <p>일본·중국 여행 풀팩으로 환율·회화·준비물을 미리 챙기세요. 출발 전까지 카톡으로 궁금한 점을 이어서 안내합니다.</p>
+                  <p class="process-note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>무료 웹앱 · 스마트폰에 저장</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONLINE SPECIALIST -->
+      <section class="section" id="online" aria-labelledby="onlineTitle">
+        <div class="container">
+          <div class="sec-head sec-head--center">
+            <div>
+              <p class="eyebrow">ONLINE SPECIALIST</p>
+              <h2 class="sec-title" id="onlineTitle">온라인 전문이라 <span class="hl">더 간단한</span> 세 가지</h2>
+            </div>
+          </div>
+          <div class="info3">
+            <article class="info3-card">
+              <span class="bento-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+              <h3>매장 방문 없이, 카카오톡으로</h3>
+              <p>전화 대신 카카오톡으로 상담하면 대화가 기록으로 남아, 출발 전까지 일정과 조건을 다시 확인하기 쉬워요.</p>
+            </article>
+            <article class="info3-card">
+              <span class="bento-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+              <h3>안내문도 일정표도 디지털로</h3>
+              <p>종이 안내문 대신 스마트폰에서 바로 열리는 일정표와 체크리스트를 드립니다. 가족이 함께 링크를 보며 준비해요.</p>
+            </article>
+            <article class="info3-card">
+              <span class="bento-icon" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></span>
+              <h3>무료 풀팩은 직접 만듭니다</h3>
+              <p>환율 계산기, 여행 회화, 면세·결제 안내를 루비투어가 직접 만든 웹앱으로 누구나 무료로 제공합니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUSINESS INFO -->
+      <section class="section section--tight" id="business" aria-labelledby="bizTitle">
+        <div class="container">
+          <div class="biz-card">
+            <div class="biz-head">
+              <p class="eyebrow">BUSINESS INFO</p>
+              <h2 class="sec-title" id="bizTitle">안심하고 맡길 수 있도록 <span class="hl">등록 정보</span>를 공개합니다</h2>
+            </div>
+            <dl class="biz-list">
+              <div><dt>상호</dt><dd>루비투어 (RUBY TOUR)</dd></div>
+              <div><dt>사업자등록번호</dt><dd class="num">241-17-02757</dd></div>
+              <div><dt>관광사업등록</dt><dd class="num">제 2023-000015 호 <span class="muted">(종합여행업)</span></dd></div>
+              <div><dt>소재지</dt><dd>경기도 고양시 덕양구 으뜸로 110 제12층 제1216호</dd></div>
+              <div><dt>상담 운영</dt><dd>온라인 전문 상담 — 카카오톡 1:1 연중무휴 접수</dd></div>
+              <div><dt>공식 채널</dt><dd class="biz-channels">
+                <a href="https://pf.kakao.com/_xjxfExmX" target="_blank" rel="noopener"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널</a>
+                <a href="https://www.youtube.com/@rubytour_kr" target="_blank" rel="noopener"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube @rubytour_kr</a>
+                <a href="https://www.instagram.com/rubytour_kr/" target="_blank" rel="noopener"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram @rubytour_kr</a>
+              </dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="cta-banner">
+            <span class="cta-decor cta-decor--glow" aria-hidden="true" data-parallax data-p-y="-26" data-p-x="12"></span>
+            <span class="cta-decor cta-decor--orb" aria-hidden="true" data-parallax data-p-y="20" data-p-x="-14"></span>
+            <svg class="cta-decor cta-decor--route" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"><use href="#i-route"/></svg>
+            <p class="cta-eyebrow">KAKAOTALK 1:1</p>
+            <h2>우리 가족·친구에게 맞는 여행,<br>카카오톡으로 편하게 물어보세요</h2>
+            <p class="cta-sub">테마와 인원, 시기만 알려주시면 1:1로 맞춤 일정과 견적을 보내드립니다.</p>
+            <div class="cta-actions">
+              <a class="btn btn--kakao btn--lg" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+              <a class="btn btn--outline-light btn--lg" href="#/contact">맞춤 상담 카드 만들기</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 3 : TOURS                                        -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-tours" data-route="/tours" aria-label="소규모 투어">
+      <div class="page-hero">
+        <span class="page-hero-orb page-hero-orb--cream" aria-hidden="true" data-parallax data-p-y="24" data-p-x="-12"></span>
+        <span class="page-hero-orb page-hero-orb--ruby" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"></span>
+        <div class="container">
+          <p class="eyebrow eyebrow--center">SMALL GROUP TOURS</p>
+          <h1>취향대로 골라 떠나는<br><span class="hl">루비투어 소규모 코스</span></h1>
+          <p class="page-hero-sub">미술관·아트, 정원·인문학, 온천·힐링, 가족·친구 테마부터 장가계·튀르키예·골프 라운딩까지. 마음에 드는 코스를 눌러 바로 상담해 보세요.</p>
+        </div>
+      </div>
+
+      <!-- CATALOG -->
+      <section class="section" id="catalog" aria-labelledby="catalogTitle">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">TOUR CATALOG</p>
+              <h2 class="sec-title" id="catalogTitle">테마별 <span class="hl">소규모 맞춤 코스</span></h2>
+              <p class="sec-sub">모든 코스는 4~12인 소규모 맞춤 여정입니다. 표시된 가격은 조건에 따라 달라질 수 있어, 최종 확인은 카카오톡 상담으로 안내해 드립니다.</p>
+            </div>
+          </div>
+          <div class="cat-tabs" id="catalogTabs" role="tablist" aria-label="코스 테마 필터"></div>
+          <p class="cat-count" id="catalogCount" aria-live="polite"></p>
+          <div class="tour-grid" id="tourGrid"></div>
+        </div>
+      </section>
+
+      <!-- POPULAR DETAILS -->
+      <section class="section section--cream" id="popular" aria-labelledby="popularTitle">
+        <div class="container">
+          <div class="sec-head sec-head--center">
+            <div>
+              <p class="eyebrow">PICKED COURSES</p>
+              <h2 class="sec-title" id="popularTitle">루비투어가 엄선한 <span class="hl">인기 코스</span></h2>
+              <p class="sec-sub">가족·친구 모임에서 문의가 많은 세 코스를 한눈에 정리했습니다. 최종 상품명·가격·일정은 카카오톡 1:1 상담으로 확인해 주세요.</p>
+            </div>
+          </div>
+          <div class="pick-grid">
+            <article class="pick-card">
+              <figure class="pick-img"><img src="assets/t_zhangjiajie.jpg" alt="구름바다 위로 솟은 장가계의 봉우리" width="600" height="800" loading="lazy"><span class="pick-chip">중국 · 4박5일</span></figure>
+              <div class="pick-body">
+                <h3>장가계 4박5일 맞춤</h3>
+                <p class="pick-price">1,149,000원 <span>~</span> 1,699,000원</p>
+                <p class="pick-desc">천문산·무릉원·보봉호를 4~12인 소규모로. 실속형과 노쇼핑 스탠다드 옵션을 나눠 비교해 드립니다.</p>
+                <ul class="pick-facts">
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>중국 무비자 <span class="num">2028-12-31</span>까지 (최대 30일)</li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>인천 출발 직항 · 4박5일 일정</li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>쇼핑 일정 유무로 옵션 비교</li>
+                </ul>
+                <div class="pick-actions">
+                  <a class="btn btn--kakao btn--sm" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-chat"/></svg>카톡 1:1 상담</a>
+                  <a class="btn btn--ghost btn--sm" href="#/contact?theme=%EA%B0%80%EC%A1%B1%C2%B7%ED%9A%A8%EB%8F%84&amp;dest=%EC%A4%91%EA%B5%AD%20%EC%9E%A5%EA%B0%80%EA%B3%84">상담 카드에 담기</a>
+                </div>
+              </div>
+            </article>
+            <article class="pick-card">
+              <figure class="pick-img"><img src="assets/t_turkey.jpg" alt="노을빛 아래 이스탄불의 성 소피아" width="600" height="800" loading="lazy"><span class="pick-chip">튀르키예 · 9·10일</span></figure>
+              <div class="pick-body">
+                <h3>튀르키예 9·10일 맞춤</h3>
+                <p class="pick-price">3,689,000원 <span>~</span></p>
+                <p class="pick-desc">이스탄불~카파도키아~이스탄불. 직항·경유, 쇼핑 유무, 출발 시기에 따라 조건과 얼리버드 할인이 달라집니다.</p>
+                <ul class="pick-facts">
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>조건별 얼리버드 할인 확인</li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>카파도키아 동굴호텔·열기구 옵션 안내</li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>쇼핑 0회 코스 선택 가능</li>
+                </ul>
+                <div class="pick-actions">
+                  <a class="btn btn--kakao btn--sm" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-chat"/></svg>카톡 1:1 상담</a>
+                  <a class="btn btn--ghost btn--sm" href="#/contact?theme=%EB%AF%B8%EC%88%A0%EA%B4%80%C2%B7%EC%95%84%ED%8A%B8&amp;dest=%ED%8A%80%EB%A5%B4%ED%82%A4%EC%98%88">상담 카드에 담기</a>
+                </div>
+              </div>
+            </article>
+            <article class="pick-card">
+              <figure class="pick-img pick-img--golf">
+                <span class="golf-art" aria-hidden="true"><svg class="icon"><use href="#i-golf"/></svg></span>
+                <span class="pick-chip">골프 · 4~12인</span>
+              </figure>
+              <div class="pick-body">
+                <h3>프리미엄 골프 라운딩</h3>
+                <p class="pick-price">맞춤 견적</p>
+                <p class="pick-desc">가고시마 겨울 라운딩 등 동호회·친구 모임을 위한 골프 여행. 항공·호텔·그린피를 한 번에 견적해 드립니다.</p>
+                <ul class="pick-facts">
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>가고시마 겨울 라운딩 등</li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>동호회·친구 4~12인 맞춤</li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg>항공·숙소·라운딩 일정 함께 설계</li>
+                </ul>
+                <div class="pick-actions">
+                  <a class="btn btn--kakao btn--sm" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-chat"/></svg>카톡 1:1 상담</a>
+                  <a class="btn btn--ghost btn--sm" href="#/contact?theme=%EA%B3%A8%ED%94%84%C2%B7%EB%9D%BC%EC%9A%B4%EB%94%A9&amp;dest=%EA%B0%80%EA%B3%A0%EC%8B%9C%EB%A7%88(%EA%B3%A8%ED%94%84)">상담 카드에 담기</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON -->
+      <section class="section" id="compare" aria-labelledby="compareTitle">
+        <div class="container">
+          <div class="sec-head sec-head--center">
+            <div>
+              <p class="eyebrow">COMPARE</p>
+              <h2 class="sec-title" id="compareTitle">일반 대형 패키지 vs <span class="hl">루비투어 소규모 투어</span></h2>
+              <p class="sec-sub">같은 여행지라도 누구와 어떻게 떠나느냐에 따라 여행의 품격이 달라집니다.</p>
+            </div>
+          </div>
+          <div class="compare-wrap">
+            <table class="compare">
+              <caption class="sr-only">일반 대형 패키지와 루비투어 소규모 맞춤 투어 비교표</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">일반 대형 패키지</th>
+                  <th scope="col" class="compare-us">루비투어 소규모 맞춤</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">인원</th>
+                  <td>20~40명 단체 버스</td>
+                  <td class="compare-us">4~12인 우리 팀만</td>
+                </tr>
+                <tr>
+                  <th scope="row">일정</th>
+                  <td>정해진 일정을 빠르게 소화</td>
+                  <td class="compare-us">취향 테마(미술관·정원·온천·인문학) 중심 설계</td>
+                </tr>
+                <tr>
+                  <th scope="row">쇼핑</th>
+                  <td>쇼핑센터 방문 포함</td>
+                  <td class="compare-us">쇼핑 강요 없는 코스, 원하면 비교 후 선택</td>
+                </tr>
+                <tr>
+                  <th scope="row">상담</th>
+                  <td>전화·방문 예약, 응대 대기</td>
+                  <td class="compare-us">카카오톡 1:1 온라인 상담, 연중무휴 접수</td>
+                </tr>
+                <tr>
+                  <th scope="row">출발 준비</th>
+                  <td>종이 안내문</td>
+                  <td class="compare-us">무료 모바일 여행 풀팩(환율·회화·체크리스트)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="cta-banner">
+            <span class="cta-decor cta-decor--glow" aria-hidden="true" data-parallax data-p-y="-26" data-p-x="12"></span>
+            <span class="cta-decor cta-decor--orb" aria-hidden="true" data-parallax data-p-y="20" data-p-x="-14"></span>
+            <svg class="cta-decor cta-decor--route" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"><use href="#i-route"/></svg>
+            <p class="cta-eyebrow">KAKAOTALK 1:1</p>
+            <h2>마음에 드는 코스를 찾으셨나요?<br>카카오톡으로 바로 상담하세요</h2>
+            <p class="cta-sub">원하는 일정과 인원을 알려주시면 맞춤 견적을 정리해 보내드립니다.</p>
+            <div class="cta-actions">
+              <a class="btn btn--kakao btn--lg" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+              <a class="btn btn--outline-light btn--lg" href="#/contact">맞춤 상담 카드 만들기</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 4 : FULLPACK                                     -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-fullpack" data-route="/fullpack" aria-label="무료 여행 풀팩">
+      <div class="page-hero">
+        <span class="page-hero-orb page-hero-orb--cream" aria-hidden="true" data-parallax data-p-y="24" data-p-x="-12"></span>
+        <span class="page-hero-orb page-hero-orb--ruby" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"></span>
+        <div class="container">
+          <p class="eyebrow eyebrow--center">FREE TRAVEL TOOLPACK</p>
+          <h1>출발 전 불안을 줄여 주는<br><span class="hl">무료 여행 풀팩</span></h1>
+          <p class="page-hero-sub">일본과 중국 여행에 필요한 환율 계산기, 여행 회화, 결제·준비물 안내를 스마트폰 웹앱 하나로 무료 제공합니다.</p>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="fpPageTitle">
+        <div class="container">
+          <div class="sec-head sec-head--center">
+            <div>
+              <p class="eyebrow">TWO TOOLPACKS</p>
+              <h2 class="sec-title" id="fpPageTitle">여행지에 맞는 풀팩을 골라 <span class="hl">바로 여세요</span></h2>
+              <p class="sec-sub">회원가입도 결제도 없어요. 링크를 누르면 스마트폰 브라우저에서 바로 열리고, 홈 화면에 저장해 두면 편해요.</p>
+            </div>
+          </div>
+
+          <div class="fp-showcase">
+            <article class="fp-show">
+              <div class="fp-show-media">
+                <img src="assets/fullpack_japan.jpg" alt="루비투어 일본 여행 만능 풀팩 표지" width="900" height="472" loading="lazy" data-parallax data-p-y="-10" data-p-scale="1.10">
+              </div>
+              <div class="fp-show-body">
+                <span class="tag tag--ruby">JAPAN</span>
+                <h3>일본 여행 풀팩</h3>
+                <p>엔화 계산부터 면세 환급, 점원에게 그대로 보여 주는 쇼핑 일본어까지 한 화면에 담았습니다.</p>
+                <ul class="check-list check-list--grid">
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-wallet"/></svg><span><strong>실시간 환율 계산기</strong> 엔화 ↔ 원화, 1/N 할인·나누기 계산</span></li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-landmark"/></svg><span><strong>면세 환급 안내</strong> 얼마부터, 3단계 이용법, 키오스크 팁</span></li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-lang"/></svg><span><strong>쇼핑 일본어 20문장</strong> 점원에게 그대로 보여 주는 문장</span></li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>현금 한눈에</strong> 동전·지폐(2024 신권) 구분</span></li>
+                </ul>
+                <a class="btn btn--ruby btn--lg" href="https://wisekjl12-lgtm.github.io/rubytour-japan-toolpack/" target="_blank" rel="noopener">일본 풀팩 무료로 열기<svg class="icon icon--xs" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              </div>
+            </article>
+
+            <article class="fp-show fp-show--rev">
+              <div class="fp-show-media">
+                <img src="assets/fullpack_china.jpg" alt="루비투어 중국 여행 만능 풀팩 표지" width="900" height="472" loading="lazy" data-parallax data-p-y="10" data-p-scale="1.10">
+              </div>
+              <div class="fp-show-body">
+                <span class="tag tag--ruby">CHINA</span>
+                <h3>중국 여행 풀팩</h3>
+                <p>위안화 계산부터 모바일 결제 세팅, 보조배터리·로밍 규정까지. 첫 중국 여행 전 10분이면 충분합니다.</p>
+                <ul class="check-list check-list--grid">
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-wallet"/></svg><span><strong>실시간 환율 계산기</strong> 위안화 ↔ 원화, 1/N 할인 계산</span></li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-lang"/></svg><span><strong>여행 중국어 20문장</strong> 상황별 필수 표현</span></li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>앱 3종 세팅</strong> 알리페이·고덕지도·파파고</span></li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-plug"/></svg><span><strong>출국 전 체크리스트</strong> 보조배터리 규정·통신·로밍</span></li>
+                </ul>
+                <a class="btn btn--ruby btn--lg" href="https://wisekjl12-lgtm.github.io/rubytour-japan-toolpack/china/" target="_blank" rel="noopener">중국 풀팩 무료로 열기<svg class="icon icon--xs" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="fp-recommend">
+            <p class="eyebrow eyebrow--center">RECOMMENDED FOR</p>
+            <ul class="chip-row chip-row--static">
+              <li>자유일정이 있는 분</li>
+              <li>부모님·가족 여행을 준비하는 분</li>
+              <li>환율 계산이 귀찮은 분</li>
+              <li>첫 중국 여행을 앞둔 분</li>
+              <li>면세·결제 실수를 줄이고 싶은 분</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="cta-banner">
+            <span class="cta-decor cta-decor--glow" aria-hidden="true" data-parallax data-p-y="-26" data-p-x="12"></span>
+            <span class="cta-decor cta-decor--orb" aria-hidden="true" data-parallax data-p-y="20" data-p-x="-14"></span>
+            <svg class="cta-decor cta-decor--route" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"><use href="#i-route"/></svg>
+            <p class="cta-eyebrow">KAKAOTALK 1:1</p>
+            <h2>풀팩을 열어 보셨나요?<br>궁금한 점은 카카오톡으로 이어서 물어보세요</h2>
+            <p class="cta-sub">일본 소도시·정원 산책부터 장가계·튀르키예까지, 가족·친구 맞춤 여정을 1:1로 안내합니다.</p>
+            <div class="cta-actions">
+              <a class="btn btn--kakao btn--lg" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+              <a class="btn btn--outline-light btn--lg" href="#/tours">소규모 투어 보기</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 5 : MAGAZINE                                     -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-magazine" data-route="/magazine" aria-label="여행 매거진">
+      <div class="page-hero">
+        <span class="page-hero-orb page-hero-orb--cream" aria-hidden="true" data-parallax data-p-y="24" data-p-x="-12"></span>
+        <span class="page-hero-orb page-hero-orb--ruby" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"></span>
+        <div class="container">
+          <p class="eyebrow eyebrow--center">RUBY TOUR MAGAZINE</p>
+          <h1>떠나기 전 설렘을 더하는<br><span class="hl">루비투어 여행 매거진</span></h1>
+          <p class="page-hero-sub">소도시 숨은 골목부터 해외결제 실수 예방까지. 유튜브 쇼츠와 인스타그램 릴스로 짧고 알차게 전해 드립니다.</p>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="magPageTitle">
+        <div class="container">
+          <div class="channel-bar">
+            <div>
+              <p class="eyebrow">FOLLOW US</p>
+              <h2 class="sec-title sec-title--sm" id="magPageTitle">새 영상은 공식 채널에 <span class="hl">가장 먼저</span> 올라옵니다</h2>
+            </div>
+            <div class="channel-actions">
+              <a class="btn btn--ghost" href="https://www.youtube.com/@rubytour_kr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube @rubytour_kr</a>
+              <a class="btn btn--ghost" href="https://www.instagram.com/rubytour_kr/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram @rubytour_kr</a>
+            </div>
+          </div>
+          <div class="mag-grid" id="magGrid"></div>
+          <p class="mag-note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-play"/></svg>카드를 누르면 유튜브 쇼츠 · 인스타그램 릴스로 바로 이동합니다.</p>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="cta-banner">
+            <span class="cta-decor cta-decor--glow" aria-hidden="true" data-parallax data-p-y="-26" data-p-x="12"></span>
+            <span class="cta-decor cta-decor--orb" aria-hidden="true" data-parallax data-p-y="20" data-p-x="-14"></span>
+            <svg class="cta-decor cta-decor--route" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"><use href="#i-route"/></svg>
+            <p class="cta-eyebrow">KAKAOTALK 1:1</p>
+            <h2>영상에서 본 곳으로<br>직접 떠나고 싶으신가요?</h2>
+            <p class="cta-sub">후쿠오카 골목, 장가계, 정원 산책까지 — 가족·친구 맞춤 일정으로 설계해 드립니다.</p>
+            <div class="cta-actions">
+              <a class="btn btn--kakao btn--lg" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+              <a class="btn btn--outline-light btn--lg" href="#/tours">소규모 투어 보기</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 6 : CONTACT                                      -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-contact" data-route="/contact" aria-label="카톡 1:1 상담">
+      <div class="page-hero">
+        <span class="page-hero-orb page-hero-orb--cream" aria-hidden="true" data-parallax data-p-y="24" data-p-x="-12"></span>
+        <span class="page-hero-orb page-hero-orb--ruby" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"></span>
+        <div class="container">
+          <p class="eyebrow eyebrow--center">KAKAOTALK 1:1</p>
+          <h1>회원가입 없이, 카카오톡으로<br><span class="hl">5분 만에 맞춤 상담</span></h1>
+          <p class="page-hero-sub">아래에서 테마와 조건을 고르면 카카오톡에 붙여넣을 상담 문구가 자동으로 만들어집니다.</p>
+        </div>
+      </div>
+
+      <section class="section" id="generator" aria-labelledby="genTitle">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">KAKAOTALK 1:1 CONSULTATION</p>
+              <h2 class="sec-title" id="genTitle">편한 방법으로 <span class="hl">카톡 1:1 상담</span> 시작하기</h2>
+              <p class="sec-sub">회원가입 없이 바로 상담 카드를 만들어 보내거나, 회원으로 로그인해 상담 내역과 견적 업데이트를 이어서 받아보세요.</p>
+            </div>
+          </div>
+
+          <div class="consult-tabs" role="tablist" aria-label="상담 방식 선택">
+            <button class="consult-tab" id="consultTabGuest" type="button" role="tab" aria-selected="true" aria-controls="consultGuest" data-consult="guest">
+              <span class="consult-tab-icon" aria-hidden="true"><svg class="icon"><use href="#i-send"/></svg></span>
+              <span class="consult-tab-text"><strong>비회원 바로 상담</strong><small>회원가입 없이 상담 카드 만들고 카톡으로 바로 보내기</small></span>
+              <span class="consult-tab-check" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"/></svg></span>
+            </button>
+            <button class="consult-tab" id="consultTabMember" type="button" role="tab" aria-selected="false" aria-controls="consultMember" data-consult="member">
+              <span class="consult-tab-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+              <span class="consult-tab-text"><strong>회원 상담</strong><small>상담 내역 보관 · 견적 업데이트 알림 (준비 중)</small></span>
+              <span class="consult-tab-check" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"/></svg></span>
+            </button>
+          </div>
+
+          <div class="consult-panel" id="consultGuest" role="tabpanel" aria-labelledby="consultTabGuest">
+          <div class="gen">
+            <form class="gen-form" id="genForm" novalidate>
+              <fieldset class="gen-field">
+                <legend><span class="gen-no">01</span>어떤 테마로 떠나고 싶으세요? <small>여러 개 선택 가능</small></legend>
+                <div class="chip-row" id="genThemes" role="group" aria-label="여행 테마"></div>
+              </fieldset>
+              <fieldset class="gen-field">
+                <legend><span class="gen-no">02</span>가고 싶은 여행지 <small>하나 선택</small></legend>
+                <div class="chip-row" id="genDests" role="group" aria-label="여행지"></div>
+              </fieldset>
+              <div class="gen-row">
+                <fieldset class="gen-field">
+                  <legend><span class="gen-no">03</span>함께 가는 인원 <small>하나 선택</small></legend>
+                  <div class="chip-row" id="genPeople" role="group" aria-label="인원"></div>
+                </fieldset>
+                <fieldset class="gen-field">
+                  <legend><span class="gen-no">04</span>희망 시기 <small>하나 선택</small></legend>
+                  <div class="chip-row" id="genSeasons" role="group" aria-label="희망 시기"></div>
+                </fieldset>
+              </div>
+              <div class="gen-field">
+                <label class="gen-label" for="genDate"><span class="gen-no">+</span>원하는 날짜가 정해져 있다면 <small>선택 입력</small></label>
+                <input class="gen-input" type="text" id="genDate" name="date" maxlength="40" placeholder="예: 2027년 3월 23일 출발" autocomplete="off">
+              </div>
+              <fieldset class="gen-field">
+                <legend><span class="gen-no">05</span>여행 스타일 <small>여러 개 선택 가능</small></legend>
+                <div class="chip-row" id="genStyles" role="group" aria-label="여행 스타일"></div>
+              </fieldset>
+              <div class="gen-field">
+                <label class="gen-label" for="genMemo"><span class="gen-no">06</span>요청 메모 <small>선택 입력</small></label>
+                <textarea class="gen-input gen-textarea" id="genMemo" name="memo" rows="3" maxlength="160" placeholder="예: 부모님 포함이라 무리 없는 일정으로 부탁드려요"></textarea>
+                <p class="gen-counter"><span id="genMemoCount">0</span> / 160</p>
+              </div>
+              <div class="gen-form-actions">
+                <button class="btn btn--ghost btn--sm" type="button" id="genReset"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-x"/></svg>선택 초기화</button>
+              </div>
+            </form>
+
+            <aside class="gen-preview" aria-label="카카오톡 상담 문구 미리보기">
+              <div class="gen-preview-head">
+                <span class="kakao-dot" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-chat"/></svg></span>
+                <div><strong>카카오톡으로 보낼 상담 문구</strong><small>조건을 바꾸면 바로 바뀌어요</small></div>
+              </div>
+              <pre class="gen-bubble" id="genPreview" tabindex="0" aria-live="polite"></pre>
+              <div class="gen-preview-actions">
+                <button class="btn btn--kakao btn--lg btn--block" type="button" id="genCopy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="genCopyLabel">상담 문구 복사하기</span></button>
+                <a class="btn btn--kakao-outline btn--lg btn--block" id="genOpen" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 열기</a>
+              </div>
+              <ol class="gen-steps">
+                <li><span>1</span>상담 문구 복사하기를 누르세요</li>
+                <li><span>2</span>카카오톡 1:1 열기로 채팅방을 열어요</li>
+                <li><span>3</span>복사한 문구를 붙여넣고 보내면 끝!</li>
+              </ol>
+            </aside>
+          </div>
+          </div><!-- /#consultGuest -->
+
+          <div class="consult-panel" id="consultMember" role="tabpanel" aria-labelledby="consultTabMember" hidden>
+            <div class="member-consult">
+              <div class="member-consult-main">
+                <span class="tag tag--ruby">회원 기능 · 준비 중</span>
+                <h3>회원 상담은 이렇게 달라요</h3>
+                <p>로그인 후 상담을 남기면 내가 문의한 조건과 플래너의 답변을 한곳에서 다시 볼 수 있어요. 항공·호텔 조건이 바뀌어 새 견적이 나오면 알림으로 빠르게 알려드립니다.</p>
+                <ul class="check-list">
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg><span><strong>상담 내역 보관</strong> 내가 남긴 상담 카드와 받은 견적을 언제든 다시 확인</span></li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg><span><strong>빠른 견적 업데이트</strong> 조건이 바뀌면 새 견적을 카카오톡 알림으로 안내</span></li>
+                  <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg><span><strong>출발 전 준비 한곳에</strong> 일정표·체크리스트·풀팩 링크를 회원 페이지에 모아 보기</span></li>
+                </ul>
+                <div class="member-consult-actions">
+                  <a class="btn btn--ruby btn--lg" href="#/auth"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>로그인</a>
+                  <a class="btn btn--ghost btn--lg" href="#/auth?mode=signup"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>회원가입</a>
+                </div>
+                <p class="member-consult-note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-lock"/></svg>회원 로그인과 상담 내역 동기화는 안전한 데이터베이스(Supabase Auth 등)를 연결한 뒤 정식으로 열립니다. 지금은 화면 시안만 미리 볼 수 있어요.</p>
+              </div>
+              <aside class="member-consult-fallback" aria-label="회원가입 없이 바로 상담">
+                <p class="eyebrow">NO SIGNUP NEEDED</p>
+                <h3>기다리지 말고 지금 바로 상담하세요</h3>
+                <p>회원 기능을 기다리지 않아도 카카오톡 1:1로 바로 상담하실 수 있어요. 원하는 테마와 여행지, 인원, 시기만 알려주시면 전담 플래너가 일정과 견적을 정리해 드립니다.</p>
+                <a class="btn btn--kakao btn--lg btn--block" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+                <button class="btn btn--ghost btn--block" type="button" data-consult-switch="guest"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>비회원 상담 카드 만들기</button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--cream" id="faq" aria-labelledby="faqTitle">
+        <div class="container container--narrow">
+          <div class="sec-head sec-head--center">
+            <div>
+              <p class="eyebrow">FAQ</p>
+              <h2 class="sec-title" id="faqTitle">자주 묻는 질문 <span class="hl">(FAQ)</span></h2>
+              <p class="sec-sub">상담 전 궁금해하시는 내용을 미리 모았습니다.</p>
+            </div>
+          </div>
+          <div class="faq" id="faqList">
+            <div class="faq-item">
+              <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq1" id="faq1-btn">최소 몇 명부터 소규모 단독 출발이 가능한가요?<svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+              <div class="faq-a" id="faq1" role="region" aria-labelledby="faq1-btn"><p>2~4인 가족 단위부터 12인 내외 친구·동호회 모임까지 상담해 드립니다. 루비투어는 4~12인 소규모 맞춤 여행에 가장 최적화되어 있고, 그보다 적거나 많은 인원도 일정에 따라 가능한 범위를 확인해 안내해 드립니다.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq2" id="faq2-btn">카카오톡 상담 후 견적을 받는 데 비용이 드나요?<svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+              <div class="faq-a" id="faq2" role="region" aria-labelledby="faq2-btn" hidden><p>아니요. 카카오톡 1:1 상담과 맞춤 견적 안내는 모두 무료입니다. 회원가입도 필요 없어요. 원하는 테마·여행지·인원·시기를 알려주시면 조건에 맞는 일정과 가격을 정리해 드립니다.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq3" id="faq3-btn">일정표에서 관광지나 식사를 바꿀 수 있나요?<svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+              <div class="faq-a" id="faq3" role="region" aria-labelledby="faq3-btn" hidden><p>네. 미술관·정원·온천·인문학 등 좋아하는 테마를 중심으로 동선을 다시 짭니다. 가족의 체력이나 친구들의 관심사에 맞춰 하루에 1~2곳만 여유롭게 보는 일정도 가능합니다.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq4" id="faq4-btn">쇼핑센터 방문이나 추가 옵션 강요가 정말 없나요?<svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+              <div class="faq-a" id="faq4" role="region" aria-labelledby="faq4-btn" hidden><p>루비투어가 설계하는 취향 코스에는 쇼핑 일정을 넣지 않습니다. 장가계·튀르키예처럼 쇼핑 일정 유무로 상품 조건이 나뉘는 코스는 두 조건을 나란히 비교해 보여 드리고, 고객님이 선택하시도록 안내합니다.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq5" id="faq5-btn">예약은 어떻게 확정하나요? 취소·변경 규정도 궁금해요.<svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+              <div class="faq-a" id="faq5" role="region" aria-labelledby="faq5-btn" hidden><p>일정과 조건을 확인하신 뒤 카카오톡에서 예약 절차를 안내해 드립니다. 최종 상품명·가격·출발 조건과 취소·변경 규정은 예약 전에 다시 한번 확인해 드리며, 확인 없이 자동으로 결제되지 않습니다.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="cta-banner">
+            <span class="cta-decor cta-decor--glow" aria-hidden="true" data-parallax data-p-y="-26" data-p-x="12"></span>
+            <span class="cta-decor cta-decor--orb" aria-hidden="true" data-parallax data-p-y="20" data-p-x="-14"></span>
+            <svg class="cta-decor cta-decor--route" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"><use href="#i-route"/></svg>
+            <p class="cta-eyebrow">KAKAOTALK 1:1</p>
+            <h2>지금 바로 카카오톡 1:1 상담을<br>시작해 보세요</h2>
+            <p class="cta-sub">평일·주말 언제든 메시지를 남겨주시면 전담 플래너가 순차적으로 답변드립니다.</p>
+            <div class="cta-actions">
+              <a class="btn btn--kakao btn--lg" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+              <a class="btn btn--outline-light btn--lg" href="https://pf.kakao.com/_xjxfExmX" target="_blank" rel="noopener">카카오톡 채널 홈 보기</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 7 : TERMS (이용약관 · 초안)                        -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-terms" data-route="/terms" aria-label="이용약관">
+      <div class="page-hero">
+        <span class="page-hero-orb page-hero-orb--cream" aria-hidden="true" data-parallax data-p-y="24" data-p-x="-12"></span>
+        <span class="page-hero-orb page-hero-orb--ruby" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"></span>
+        <div class="container">
+          <p class="eyebrow eyebrow--center">LEGAL · TERMS OF SERVICE</p>
+          <h1>루비투어 <span class="hl">이용약관</span></h1>
+          <p class="page-hero-sub">온라인 상담과 소규모 맞춤 여행 서비스를 이용하실 때 꼭 알아두셔야 할 약속을 정리했습니다.</p>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="termsTitle">
+        <div class="container container--narrow">
+          <div class="legal-notice reveal" role="note">
+            <span class="legal-notice-icon" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+            <div>
+              <strong>이용약관 초안</strong>
+              <p>초안 안내 — 실제 서비스 오픈 전 최종 검토를 거쳐 확정됩니다.</p>
+            </div>
+          </div>
+
+          <article class="legal-card reveal">
+            <header class="legal-head">
+              <p class="eyebrow">RUBY TOUR TERMS OF SERVICE</p>
+              <h2 id="termsTitle">루비투어 이용약관</h2>
+              <dl class="legal-meta">
+                <div><dt>상호</dt><dd>루비투어 (RUBY TOUR)</dd></div>
+                <div><dt>사업자등록번호</dt><dd class="num">241-17-02757</dd></div>
+                <div><dt>관광사업등록</dt><dd class="num">제 2023-000015 호 (종합여행업)</dd></div>
+                <div><dt>소재지</dt><dd>경기도 고양시 덕양구 으뜸로 110 제12층 제1216호</dd></div>
+              </dl>
+            </header>
+
+            <nav class="legal-toc" aria-label="조항 바로가기">
+              <button type="button" data-legal-target="terms-1">목적</button>
+              <button type="button" data-legal-target="terms-2">정의</button>
+              <button type="button" data-legal-target="terms-3">약관의 게시·개정</button>
+              <button type="button" data-legal-target="terms-4">상담의 성격</button>
+              <button type="button" data-legal-target="terms-5">여행계약의 성립</button>
+              <button type="button" data-legal-target="terms-6">대금의 지급</button>
+              <button type="button" data-legal-target="terms-7">회사의 의무</button>
+              <button type="button" data-legal-target="terms-8">이용자의 의무</button>
+              <button type="button" data-legal-target="terms-9">변경·해제·환불</button>
+              <button type="button" data-legal-target="terms-10">책임 및 보상</button>
+              <button type="button" data-legal-target="terms-11">개인정보 보호</button>
+              <button type="button" data-legal-target="terms-12">지식재산권</button>
+              <button type="button" data-legal-target="terms-13">서비스 중단·변경</button>
+              <button type="button" data-legal-target="terms-14">분쟁의 해결</button>
+              <button type="button" data-legal-target="terms-add">부칙</button>
+            </nav>
+
+            <section class="legal-article" id="terms-1">
+              <h3><span class="legal-no">제1조</span>목적</h3>
+              <p>이 약관은 루비투어(이하 "회사")가 운영하는 온라인 홈페이지와 카카오톡 1:1 상담 채널(이하 "서비스")을 통해 제공하는 소규모 맞춤 여행 상담 및 여행상품 안내·알선·판매 서비스의 이용 조건과 절차, 회사와 이용자의 권리·의무 및 책임 사항을 정함을 목적으로 합니다.</p>
+            </section>
+
+            <section class="legal-article" id="terms-2">
+              <h3><span class="legal-no">제2조</span>정의</h3>
+              <ol>
+                <li>"회사"란 여행업을 등록하고 온라인 홈페이지 및 카카오톡 채널 '루비투어'를 운영하는 루비투어(RUBY TOUR)를 말합니다.</li>
+                <li>"이용자"란 이 약관에 따라 회사가 제공하는 서비스를 이용하는 모든 분(상담을 요청한 분을 포함합니다)을 말합니다.</li>
+                <li>"여행상품"이란 회사가 상담을 통해 안내·알선 또는 판매하는 국내외 여행 일정과 관련 서비스 일체를 말합니다.</li>
+                <li>"맞춤 상담"이란 이용자가 희망하는 테마·여행지·인원·시기 등을 바탕으로 회사가 일정과 견적을 제안하는 온라인 1:1 상담을 말합니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-3">
+              <h3><span class="legal-no">제3조</span>약관의 게시와 개정</h3>
+              <ol>
+                <li>회사는 이 약관을 홈페이지에 게시하여 이용자가 쉽게 확인할 수 있도록 합니다.</li>
+                <li>회사는 관련 법령(약관의 규제에 관한 법률, 전자상거래 등에서의 소비자보호에 관한 법률 등)을 위반하지 않는 범위에서 이 약관을 개정할 수 있습니다.</li>
+                <li>약관을 개정하는 경우 회사는 적용일자와 개정 사유를 명시하여 홈페이지에 최소 7일 전(이용자에게 불리한 변경은 30일 전)부터 공지합니다.</li>
+                <li>이용자가 개정 약관의 적용일 이후에도 서비스를 계속 이용하는 경우 개정 약관에 동의한 것으로 봅니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-4">
+              <h3><span class="legal-no">제4조</span>서비스의 내용 및 상담의 성격</h3>
+              <ol>
+                <li>회사는 홈페이지와 카카오톡 1:1 채널을 통해 여행 코스 소개, 맞춤 일정·견적 안내, 출발 전 준비 자료(무료 여행 풀팩 등)를 제공합니다.</li>
+                <li>카카오톡 1:1 상담과 맞춤 견적 안내는 무료이며, 상담만으로 여행계약이 성립하지는 않습니다.</li>
+                <li>최종 상품명·가격·출발 조건·포함 및 불포함 항목은 예약 확정 전에 이용자에게 다시 한번 안내합니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-5">
+              <h3><span class="legal-no">제5조</span>여행계약의 성립</h3>
+              <ol>
+                <li>여행계약은 이용자가 상품과 일정·가격·조건을 확인하고 청약(예약 신청)을 한 뒤, 회사가 이를 승낙(예약 확정 안내)함으로써 성립합니다.</li>
+                <li>회사는 청약 내용에 허위·오류가 있거나 상품이 마감된 경우 승낙하지 않을 수 있으며, 이 경우 지체 없이 그 사유를 알리고 이미 지급된 금액은 전액 환급합니다.</li>
+                <li>여행상품의 세부 조건(취소·변경 규정, 포함·불포함 사항 등)은 상품별 안내문, 관계 법령 및 공정거래위원회 표준약관에 따릅니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-6">
+              <h3><span class="legal-no">제6조</span>대금의 지급</h3>
+              <ol>
+                <li>이용자는 예약 확정 시 안내받은 계약금과 잔금을 정해진 기한과 방법으로 지급합니다.</li>
+                <li>대금은 회사가 공식 채널을 통해 안내한 결제 수단으로만 납부해야 합니다. 카카오톡 등에서 계좌번호나 결제를 요구하는 메시지를 받았다면 반드시 회사 공식 채널을 통한 안내인지 확인해 주세요.</li>
+                <li>입금 기한 내 대금이 확인되지 않으면 예약이 자동 취소될 수 있습니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-7">
+              <h3><span class="legal-no">제7조</span>회사의 의무</h3>
+              <ol>
+                <li>회사는 관계 법령과 이 약관에 따라 이용자에게 성실하게 서비스를 제공합니다.</li>
+                <li>회사는 여행상품에 대한 정보를 정확하고 투명하게 안내하며, 허위·과장된 광고를 하지 않습니다.</li>
+                <li>회사는 이용자의 개인정보와 상담 내용을 안전하게 관리하며, 개인정보 처리방침에 따라 보호합니다.</li>
+                <li>회사는 여행 중 사고·재해 등이 발생한 경우 이용자를 위한 지원과 안내를 성실히 수행합니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-8">
+              <h3><span class="legal-no">제8조</span>이용자의 의무</h3>
+              <ol>
+                <li>이용자는 상담과 예약 과정에서 이름, 연락처, 여권 정보 등 필요한 정보를 사실과 다름없이 제공해야 합니다.</li>
+                <li>이용자는 여권·비자·예방접종 등 출입국 요건을 미리 확인하고 준비해야 하며, 이용자의 귀책사유로 정보가 누락되거나 잘못 기재되어 발생한 불이익에 대해서는 회사가 책임을 지지 않습니다. 다만 회사가 확인을 게을리한 경우는 예외로 합니다.</li>
+                <li>이용자는 회사의 서비스 운영을 방해하거나 다른 이용자의 상담을 방해하는 행위를 해서는 안 됩니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-9">
+              <h3><span class="legal-no">제9조</span>계약의 변경·해제 및 환불</h3>
+              <ol>
+                <li>이용자는 여행 출발 전까지 언제든지 여행계약을 변경하거나 해제할 수 있으며, 이 경우 회사에 서면(카카오톡 1:1 메시지 포함)으로 통지해야 합니다.</li>
+                <li>변경·해제에 따른 취소 수수료와 환불 기준은 상품별 약관, 공급사(항공사·숙소·현지 운영사 등)의 규정 및 관계 법령에 따르며, 예약 전에 안내해 드립니다.</li>
+                <li>회사의 귀책사유로 계약을 이행할 수 없는 경우 이용자는 계약을 해제하거나 다른 여행상품으로 변경할 수 있고, 이에 따른 손해를 배상받을 수 있습니다.</li>
+                <li>천재지변, 전염병, 정부의 조치 등 불가항력으로 계약 내용을 변경해야 하는 경우 회사는 지체 없이 이용자에게 알리고 합리적인 대안을 안내합니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-10">
+              <h3><span class="legal-no">제10조</span>책임 및 보상</h3>
+              <ol>
+                <li>회사는 고의 또는 과실로 이용자에게 손해를 입힌 경우 이를 배상합니다.</li>
+                <li>회사는 여행 중 이용자의 귀책사유, 제3자의 행위, 불가항력으로 발생한 손해에 대해서는 관계 법령이 정하는 바에 따라 책임을 제한할 수 있습니다.</li>
+                <li>회사는 이용자에게 여행자보험 가입을 권장하며, 보험금 지급 여부와 범위는 보험사의 약관에 따릅니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-11">
+              <h3><span class="legal-no">제11조</span>개인정보의 수집·이용 및 보호</h3>
+              <p>회사는 이용자의 개인정보를 <a href="#/privacy">개인정보 처리방침</a>에 따라 수집·이용하고 안전하게 보호합니다. 수집 항목, 이용 목적, 보유 기간 등 자세한 내용은 개인정보 처리방침에서 확인하실 수 있습니다.</p>
+            </section>
+
+            <section class="legal-article" id="terms-12">
+              <h3><span class="legal-no">제12조</span>콘텐츠의 지식재산권</h3>
+              <ol>
+                <li>홈페이지에 게시된 글, 사진, 영상, 디자인, 무료 여행 풀팩 등 콘텐츠에 대한 권리는 회사 또는 정당한 권리자에게 있습니다.</li>
+                <li>이용자는 회사의 사전 동의 없이 콘텐츠를 복제·배포하거나 상업적으로 이용할 수 없습니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-13">
+              <h3><span class="legal-no">제13조</span>서비스의 중단 및 변경</h3>
+              <ol>
+                <li>회사는 시스템 점검, 통신 장애, 불가항력 등 부득이한 사유로 서비스 제공을 일시적으로 중단할 수 있으며, 이 경우 사전에 공지하도록 노력합니다.</li>
+                <li>회사는 서비스의 내용을 변경하거나 종료할 수 있으며, 중요한 변경 사항은 홈페이지에 미리 안내합니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-14">
+              <h3><span class="legal-no">제14조</span>분쟁의 해결 및 준거법</h3>
+              <ol>
+                <li>이 약관과 관련한 분쟁에는 대한민국 법을 준거법으로 합니다.</li>
+                <li>회사와 이용자는 분쟁을 원만히 해결하기 위해 성실히 협의하며, 협의가 이루어지지 않는 경우 소비자분쟁해결기준, 한국소비자원 또는 관할 법원의 절차에 따릅니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="terms-add">
+              <h3><span class="legal-no">부칙</span>시행일</h3>
+              <ol>
+                <li>이 약관은 홈페이지 공개 및 최종 검토를 거쳐 정해진 시행일부터 적용됩니다.</li>
+                <li>이 약관에 정하지 않은 사항은 관계 법령 및 상품별 약관에 따릅니다.</li>
+              </ol>
+            </section>
+          </article>
+
+          <div class="legal-cta reveal">
+            <a class="btn btn--ghost" href="#/privacy"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-shield"/></svg>개인정보 처리방침 보기</a>
+            <a class="btn btn--kakao" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>약관 문의 · 카카오톡 1:1 상담</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 8 : PRIVACY (개인정보 처리방침 · 초안)              -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-privacy" data-route="/privacy" aria-label="개인정보 처리방침">
+      <div class="page-hero">
+        <span class="page-hero-orb page-hero-orb--cream" aria-hidden="true" data-parallax data-p-y="24" data-p-x="-12"></span>
+        <span class="page-hero-orb page-hero-orb--ruby" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"></span>
+        <div class="container">
+          <p class="eyebrow eyebrow--center">LEGAL · PRIVACY POLICY</p>
+          <h1>개인정보 <span class="hl">처리방침</span></h1>
+          <p class="page-hero-sub">루비투어가 고객님의 개인정보를 어떤 목적으로, 얼마나 안전하게 다루는지 투명하게 안내합니다.</p>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="privTitle">
+        <div class="container container--narrow">
+          <div class="legal-notice reveal" role="note">
+            <span class="legal-notice-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <div>
+              <strong>개인정보 처리방침 초안</strong>
+              <p>초안 안내 — 실제 서비스 오픈 전 최종 검토를 거쳐 확정됩니다.</p>
+            </div>
+          </div>
+
+          <article class="legal-card reveal">
+            <header class="legal-head">
+              <p class="eyebrow">RUBY TOUR PRIVACY POLICY</p>
+              <h2 id="privTitle">루비투어 개인정보 처리방침</h2>
+              <dl class="legal-meta">
+                <div><dt>상호</dt><dd>루비투어 (RUBY TOUR)</dd></div>
+                <div><dt>사업자등록번호</dt><dd class="num">241-17-02757</dd></div>
+                <div><dt>관광사업등록</dt><dd class="num">제 2023-000015 호 (종합여행업)</dd></div>
+                <div><dt>소재지</dt><dd>경기도 고양시 덕양구 으뜸로 110 제12층 제1216호</dd></div>
+              </dl>
+            </header>
+
+            <nav class="legal-toc" aria-label="항목 바로가기">
+              <button type="button" data-legal-target="priv-1">총칙</button>
+              <button type="button" data-legal-target="priv-2">수집·이용 목적</button>
+              <button type="button" data-legal-target="priv-3">수집 항목</button>
+              <button type="button" data-legal-target="priv-4">보유·이용기간</button>
+              <button type="button" data-legal-target="priv-5">제3자 제공</button>
+              <button type="button" data-legal-target="priv-6">처리업무의 위탁</button>
+              <button type="button" data-legal-target="priv-7">파기절차·방법</button>
+              <button type="button" data-legal-target="priv-8">이용자의 권리</button>
+              <button type="button" data-legal-target="priv-9">안전성 확보조치</button>
+              <button type="button" data-legal-target="priv-10">쿠키 등 자동수집</button>
+              <button type="button" data-legal-target="priv-11">보호책임자·문의</button>
+              <button type="button" data-legal-target="priv-12">권익침해 구제방법</button>
+              <button type="button" data-legal-target="priv-13">변경 및 시행</button>
+            </nav>
+
+            <section class="legal-article" id="priv-1">
+              <h3><span class="legal-no">01</span>총칙</h3>
+              <p>루비투어(이하 "회사")는 「개인정보 보호법」 등 관계 법령을 준수하며, 이용자의 개인정보를 안전하게 보호하기 위해 이 개인정보 처리방침을 수립·공개합니다. 이 방침은 회사가 운영하는 온라인 홈페이지와 카카오톡 1:1 상담 채널에 적용됩니다.</p>
+            </section>
+
+            <section class="legal-article" id="priv-2">
+              <h3><span class="legal-no">02</span>개인정보의 수집·이용 목적</h3>
+              <p>회사는 다음 목적에 필요한 범위에서만 개인정보를 수집·이용하며, 목적이 바뀌면 사전에 동의를 받습니다.</p>
+              <ol>
+                <li>회원 식별·로그인 및 회원 서비스 제공</li>
+                <li>카카오톡 1:1 상담 접수, 문의 응대, 맞춤 일정·견적 안내</li>
+                <li>여행 예약 확정 및 출발 준비(항공권 발권, 숙소·현지 일정 확인 등) 지원</li>
+                <li>공지사항 전달, 고객 불만·분쟁 처리</li>
+                <li>마케팅·이벤트 정보 안내(원하는 경우에만 별도 동의를 받아 발송)</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="priv-3">
+              <h3><span class="legal-no">03</span>수집하는 개인정보의 항목 및 수집 방법</h3>
+              <ol>
+                <li><strong>필수 항목</strong>: 이름, 이메일(아이디), 비밀번호, 연락처, 상담 내용(여행지·인원·시기·요청 메모 등)</li>
+                <li><strong>선택 항목</strong>: 생년월일 — 항공권 발권과 여행 예약 확정 시에만 받는 선택 항목입니다. 여권 정보 등 예약에 꼭 필요한 정보는 예약 확정 단계에서 별도로 안내받고 동의를 받습니다.</li>
+                <li><strong>자동 수집 항목</strong>: 접속 기록, IP 주소, 브라우저·기기 정보 등 서비스 이용 과정에서 생성되는 정보</li>
+                <li><strong>수집 방법</strong>: 홈페이지 회원가입·맞춤 상담 카드 작성, 카카오톡 1:1 채팅, 전화·메시지 등</li>
+              </ol>
+              <div class="legal-callout">
+                <strong>최소 수집 원칙</strong> — 생년월일은 항공·여행 예약 확정 시에만 활용하는 <strong>선택 항목</strong>입니다. 비밀번호는 <strong>단방향 해시(암호화)</strong>로만 저장되어 누구도 원래 값을 알 수 없습니다. 회사는 상담과 예약에 꼭 필요한 최소한의 정보만 받습니다.
+              </div>
+            </section>
+
+            <section class="legal-article" id="priv-4">
+              <h3><span class="legal-no">04</span>개인정보의 보유 및 이용기간</h3>
+              <ol>
+                <li>회사는 회원 탈퇴 또는 수집·이용 목적이 달성되면 개인정보를 지체 없이 파기합니다.</li>
+                <li>다만 관계 법령에 따라 보존해야 하는 경우에는 해당 기간 동안 안전하게 보관한 뒤 파기합니다.
+                  <ul>
+                    <li>계약 또는 청약철회 등에 관한 기록: 5년 (전자상거래 등에서의 소비자보호에 관한 법률)</li>
+                    <li>대금결제 및 재화 등의 공급에 관한 기록: 5년 (같은 법)</li>
+                    <li>소비자 불만 또는 분쟁처리에 관한 기록: 3년 (같은 법)</li>
+                    <li>표시·광고에 관한 기록: 6개월 (같은 법)</li>
+                  </ul>
+                </li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="priv-5">
+              <h3><span class="legal-no">05</span>개인정보의 제3자 제공</h3>
+              <ol>
+                <li>회사는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다.</li>
+                <li>여행 예약 확정을 위해 항공사·호텔·현지 운영사 등에 필요한 최소한의 정보(이름, 생년월일, 여권 정보 등)를 제공해야 하는 경우에는 제공 전에 <strong>제공받는 자, 제공 항목, 제공 목적, 보유 기간</strong>을 안내하고 이용자의 동의를 받습니다.</li>
+                <li>법령에 따라 수사기관 등이 적법한 절차로 요청하는 경우에는 관계 법령이 정한 절차에 따라 제공할 수 있습니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="priv-6">
+              <h3><span class="legal-no">06</span>개인정보 처리업무의 위탁</h3>
+              <ol>
+                <li>회사는 서비스 제공을 위해 카카오톡 상담 채널 운영, 클라우드·이메일 발송, 알림 발송 등 일부 업무를 외부 전문 업체에 위탁할 수 있습니다.</li>
+                <li>개인정보 처리업무를 위탁하는 경우 관련 법령에 따라 수탁자가 개인정보를 안전하게 처리하도록 관리·감독하며, 위탁하는 업무의 내용과 수탁자가 변경되면 이 방침을 통해 공개합니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="priv-7">
+              <h3><span class="legal-no">07</span>개인정보의 파기절차 및 파기방법</h3>
+              <ol>
+                <li>회사는 파기 사유가 발생한 날로부터 지체 없이 개인정보를 파기합니다.</li>
+                <li>전자적 파일 형태의 정보는 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.</li>
+                <li>파기 업무는 개인정보 보호 담당자가 확인합니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="priv-8">
+              <h3><span class="legal-no">08</span>이용자(정보주체)의 권리·의무 및 행사방법</h3>
+              <ol>
+                <li>이용자는 언제든지 본인의 개인정보를 조회·정정하거나, 삭제·처리정지를 요구할 수 있습니다.</li>
+                <li>권리 행사는 카카오톡 1:1 공식 채널로 요청하실 수 있으며, 회사는 지체 없이 조치합니다. 법정대리인을 통해 행사할 수도 있습니다.</li>
+                <li>회사는 만 14세 미만 아동의 회원가입을 받지 않으며, 법정대리인의 동의 없이 수집된 아동의 개인정보는 지체 없이 파기합니다.</li>
+                <li>이용자는 개인정보를 최신 상태로 정확하게 입력해야 하며, 본인의 개인정보를 도용당하지 않도록 주의해야 합니다.</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="priv-9">
+              <h3><span class="legal-no">09</span>개인정보의 안전성 확보조치</h3>
+              <ol>
+                <li><strong>관리적 조치</strong>: 내부 관리계획 수립, 접근 권한 최소화, 임직원 정기 교육</li>
+                <li><strong>기술적 조치</strong>: 비밀번호 단방향 해시(암호화) 저장, 전송 구간 암호화(SSL/TLS), 보안 프로그램 운영, 접속 기록의 보관 및 위·변조 방지</li>
+                <li><strong>물리적 조치</strong>: 서버·자료 보관 장소의 출입 통제</li>
+              </ol>
+            </section>
+
+            <section class="legal-article" id="priv-10">
+              <h3><span class="legal-no">10</span>쿠키 및 자동 수집 장치</h3>
+              <p>현재 루비투어 홈페이지는 회원 로그인이나 광고 추적을 위한 쿠키를 사용하지 않습니다. 향후 쿠키 등 자동 수집 장치를 도입하는 경우에는 사전에 고지하고 동의를 받습니다. 이용자는 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</p>
+            </section>
+
+            <section class="legal-article" id="priv-11">
+              <h3><span class="legal-no">11</span>개인정보 보호책임자 및 문의처</h3>
+              <div class="legal-callout">
+                <strong>개인정보 보호책임자</strong>: 루비투어 고객상담팀 (카카오톡 1:1 공식 채널)<br>
+                <strong>문의 방법</strong>: <a href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener">카카오톡 1:1 공식 채널로 문의하기</a> (연중무휴 접수)
+              </div>
+              <p>이용자는 회사의 서비스를 이용하면서 발생한 개인정보 관련 문의·불만·피해 구제 등을 개인정보 보호책임자에게 요청할 수 있으며, 회사는 지체 없이 답변·처리합니다.</p>
+            </section>
+
+            <section class="legal-article" id="priv-12">
+              <h3><span class="legal-no">12</span>개인정보 침해에 대한 권익침해 구제방법</h3>
+              <p>이용자는 개인정보 침해로 인한 구제를 받기 위해 아래 기관에 상담·신고할 수 있습니다.</p>
+              <ul>
+                <li>개인정보침해 신고센터 (한국인터넷진흥원): 국번없이 118 / privacy.kisa.or.kr</li>
+                <li>개인정보 분쟁조정위원회: 1833-6972 / www.kopico.go.kr</li>
+                <li>대검찰청 사이버수사과: 1301 / www.spo.go.kr</li>
+                <li>경찰청 사이버수사국: 182 / ecrm.cyber.go.kr</li>
+              </ul>
+            </section>
+
+            <section class="legal-article" id="priv-13">
+              <h3><span class="legal-no">13</span>개인정보 처리방침의 변경 및 시행</h3>
+              <ol>
+                <li>이 방침의 내용이 추가·삭제·수정되는 경우 회사는 변경 사항을 홈페이지에 시행 7일 전부터 공지합니다.</li>
+                <li>이 방침은 홈페이지 공개 및 최종 검토를 거쳐 정해진 시행일부터 적용됩니다.</li>
+              </ol>
+            </section>
+          </article>
+
+          <div class="legal-cta reveal">
+            <a class="btn btn--ghost" href="#/terms"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-file"/></svg>이용약관 보기</a>
+            <a class="btn btn--kakao" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>개인정보 문의 · 카카오톡 1:1 상담</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 9 : AUTH (로그인 / 회원가입 — 안전한 화면 시안)      -->
+    <!-- ===================================================== -->
+    <section class="page" id="page-auth" data-route="/auth" aria-label="로그인 · 회원가입">
+      <div class="page-hero">
+        <span class="page-hero-orb page-hero-orb--cream" aria-hidden="true" data-parallax data-p-y="24" data-p-x="-12"></span>
+        <span class="page-hero-orb page-hero-orb--ruby" aria-hidden="true" data-parallax data-p-y="-16" data-p-x="10"></span>
+        <div class="container">
+          <p class="eyebrow eyebrow--center">ACCOUNT · UI PREVIEW</p>
+          <h1>로그인 / <span class="hl">회원가입</span></h1>
+          <p class="page-hero-sub">회원이 되면 상담 내역과 견적 업데이트를 한곳에서 이어서 받아볼 수 있어요. 지금은 안전한 화면 시안(UI 미리보기)만 먼저 준비했습니다.</p>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="authTitle">
+        <div class="container container--narrow">
+          <h2 class="sr-only" id="authTitle">루비투어 로그인 및 회원가입</h2>
+          <div class="auth-card reveal">
+            <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입 선택">
+              <button class="auth-tab" id="authTabLogin" type="button" role="tab" aria-selected="true" aria-controls="authLoginPanel" data-auth-tab="login">로그인</button>
+              <button class="auth-tab" id="authTabSignup" type="button" role="tab" aria-selected="false" aria-controls="authSignupPanel" data-auth-tab="signup">회원가입</button>
+            </div>
+
+            <p class="auth-preview-note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-lock"/></svg>회원 기능 준비 중 — 지금은 화면 시안(UI 미리보기)만 제공됩니다.</p>
+
+            <!-- 로그인 -->
+            <div class="auth-panel" id="authLoginPanel" role="tabpanel" aria-labelledby="authTabLogin">
+              <form class="auth-form" id="authLoginForm" novalidate>
+                <div class="auth-field">
+                  <label for="authLoginEmail">이메일(아이디)</label>
+                  <input class="gen-input" type="email" id="authLoginEmail" name="login-email" inputmode="email" autocomplete="username" maxlength="80" placeholder="example@email.com" spellcheck="false" autocapitalize="off">
+                  <p class="auth-error" id="authLoginEmailErr" aria-live="polite"></p>
+                </div>
+                <div class="auth-field">
+                  <label for="authLoginPw">비밀번호</label>
+                  <input class="gen-input" type="password" id="authLoginPw" name="login-password" autocomplete="current-password" maxlength="72" placeholder="비밀번호를 입력해 주세요">
+                  <p class="auth-error" id="authLoginPwErr" aria-live="polite"></p>
+                </div>
+                <button class="btn btn--ruby btn--lg btn--block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>로그인</button>
+              </form>
+              <p class="auth-switch">아직 회원이 아니신가요? <button class="auth-link-btn" type="button" data-auth-switch="signup">회원가입</button></p>
+            </div>
+
+            <!-- 회원가입 -->
+            <div class="auth-panel" id="authSignupPanel" role="tabpanel" aria-labelledby="authTabSignup" hidden>
+              <form class="auth-form" id="authSignupForm" novalidate autocomplete="off">
+                <div class="auth-field">
+                  <label for="authName">이름</label>
+                  <input class="gen-input" type="text" id="authName" name="name" autocomplete="name" maxlength="40" placeholder="이름을 입력해 주세요">
+                  <p class="auth-error" id="authNameErr" aria-live="polite"></p>
+                </div>
+                <div class="auth-field">
+                  <label for="authEmail">이메일(아이디)</label>
+                  <input class="gen-input" type="email" id="authEmail" name="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="example@email.com" spellcheck="false" autocapitalize="off">
+                  <p class="auth-error" id="authEmailErr" aria-live="polite"></p>
+                </div>
+                <div class="auth-field">
+                  <label for="authPw">비밀번호 <small>8자 이상</small></label>
+                  <input class="gen-input" type="password" id="authPw" name="new-password" autocomplete="new-password" maxlength="72" placeholder="8자 이상 입력해 주세요">
+                  <p class="auth-hint">영문·숫자를 섞으면 더 안전해요. 비밀번호는 단방향 해시로만 저장됩니다.</p>
+                  <p class="auth-error" id="authPwErr" aria-live="polite"></p>
+                </div>
+                <div class="auth-field">
+                  <label for="authPw2">비밀번호 확인</label>
+                  <input class="gen-input" type="password" id="authPw2" name="confirm-password" autocomplete="new-password" maxlength="72" placeholder="비밀번호를 한 번 더 입력해 주세요">
+                  <p class="auth-error" id="authPw2Err" aria-live="polite"></p>
+                </div>
+                <div class="auth-row">
+                  <div class="auth-field">
+                    <label for="authPhone">연락처</label>
+                    <input class="gen-input" type="tel" id="authPhone" name="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="휴대폰 번호 (하이픈 포함 가능)">
+                    <p class="auth-error" id="authPhoneErr" aria-live="polite"></p>
+                  </div>
+                  <div class="auth-field">
+                    <label for="authBirth">생년월일 <small>선택 · 항공/여행 예약 시 활용</small></label>
+                    <input class="gen-input" type="date" id="authBirth" name="birthdate" autocomplete="bday">
+                    <p class="auth-error" id="authBirthErr" aria-live="polite"></p>
+                  </div>
+                </div>
+                <div class="auth-checks">
+                  <label class="auth-check" for="authAgreeTerms"><input type="checkbox" id="authAgreeTerms" name="agree-terms"><span><b>[필수]</b> <a href="#/terms" target="_blank" rel="noopener">이용약관</a>에 동의합니다.</span></label>
+                  <label class="auth-check" for="authAgreePrivacy"><input type="checkbox" id="authAgreePrivacy" name="agree-privacy"><span><b>[필수]</b> <a href="#/privacy" target="_blank" rel="noopener">개인정보 처리방침</a>에 동의합니다.</span></label>
+                </div>
+                <p class="auth-error auth-error--block" id="authAgreeErr" aria-live="polite"></p>
+                <p class="auth-hint">생년월일은 항공권 발권·여행 예약 확정 시에만 활용하는 선택 항목이며, 지금 입력하신 정보는 어디에도 저장·전송되지 않습니다.</p>
+                <button class="btn btn--ruby btn--lg btn--block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>회원가입 신청</button>
+              </form>
+              <p class="auth-switch">이미 회원이신가요? <button class="auth-link-btn" type="button" data-auth-switch="login">로그인</button></p>
+            </div>
+
+            <div class="auth-notice" id="authNotice" role="status" aria-live="polite" hidden>
+              <span class="auth-notice-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+              <div>
+                <strong>안내 — 화면 시안(UI 미리보기) 모드</strong>
+                <p>현재는 화면 시안(UI 미리보기) 모드예요. 실제 회원정보·비밀번호는 서버(Supabase Auth 등)를 연결한 뒤 안전하게 암호화되어 저장되며, 입력하신 정보는 어디에도 저장·전송되지 않습니다.</p>
+                <a class="btn btn--kakao btn--sm" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+              </div>
+            </div>
+
+            <p class="auth-secure"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-lock"/></svg>비밀번호는 단방향 해시로만 저장 · 입력 정보 저장/전송 없음</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#/" aria-label="루비투어 홈으로 이동">
+          <span class="brand-mark"><img src="assets/logo_mark.png" alt="" width="40" height="40"></span>
+          <span class="brand-text"><strong>루비투어</strong><small>RUBY TOUR</small></span>
+        </a>
+        <p>가족과 친구가 함께하는 소규모 취향 여행. 미술관·정원·온천·인문학 테마를 온라인 1:1 상담으로 맞춰 드립니다.</p>
+        <div class="footer-social">
+          <a href="https://pf.kakao.com/_xjxfExmX" target="_blank" rel="noopener" aria-label="카카오톡 채널"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a>
+          <a href="https://www.youtube.com/@rubytour_kr" target="_blank" rel="noopener" aria-label="YouTube @rubytour_kr"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+          <a href="https://www.instagram.com/rubytour_kr/" target="_blank" rel="noopener" aria-label="Instagram @rubytour_kr"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>테마 여행</h3>
+        <ul>
+          <li><a href="#/tours?theme=art">미술관·아트</a></li>
+          <li><a href="#/tours?theme=garden">정원·인문학</a></li>
+          <li><a href="#/tours?theme=onsen">온천·힐링</a></li>
+          <li><a href="#/tours?theme=family">가족·친구</a></li>
+          <li><a href="#/tours?theme=zhangjiajie">장가계 4박5일</a></li>
+          <li><a href="#/tours?theme=turkey">튀르키예 9·10일</a></li>
+          <li><a href="#/tours?theme=golf">골프 라운딩</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>바로가기</h3>
+        <ul>
+          <li><a href="#/about">루비투어 소개</a></li>
+          <li><a href="#/tours">소규모 투어</a></li>
+          <li><a href="#/fullpack">무료 여행 풀팩</a></li>
+          <li><a href="#/magazine">여행 매거진</a></li>
+          <li><a href="#/contact">카톡 1:1 상담</a></li>
+          <li><a href="#/auth">로그인 / 회원가입</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-biz">
+        <h3>사업자 정보</h3>
+        <dl>
+          <div><dt>상호</dt><dd>루비투어 (RUBY TOUR)</dd></div>
+          <div><dt>사업자등록번호</dt><dd class="num">241-17-02757</dd></div>
+          <div><dt>관광사업등록</dt><dd class="num">제 2023-000015 호</dd></div>
+          <div><dt>소재지</dt><dd>경기도 고양시 덕양구 으뜸로 110 제12층 제1216호</dd></div>
+          <div><dt>상담</dt><dd>온라인 전문 상담 (카카오톡 1:1 연중무휴 접수)</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 루비투어 (RUBY TOUR).</p>
+      <nav class="footer-legal" aria-label="약관 및 정책">
+        <a href="#/terms">이용약관</a><span aria-hidden="true">·</span><a href="#/privacy">개인정보 처리방침</a><span aria-hidden="true">·</span><a href="#/auth">로그인 / 회원가입</a>
+      </nav>
+      <p class="footer-note">가격·일정은 조회 시점 기준이며 변동될 수 있습니다. 최종 상품명·가격·일정은 카카오톡 1:1 상담으로 확인해 주세요.</p>
+    </div>
+  </footer>
+
+  <!-- ============ MOBILE STICKY BAR ============ -->
+  <div class="sticky-bar" id="stickyBar" aria-label="빠른 상담">
+    <a class="btn btn--ghost sticky-tours" href="#/tours">투어 보기</a>
+    <a class="btn btn--kakao sticky-chat" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담하기</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
