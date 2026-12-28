@@ -172,15 +172,15 @@ ul, ol { margin: 0; padding: 0; }
 .site-header.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 10px 26px -24px rgba(24, 24, 27, .45); }
 .header-inner { display: flex; align-items: center; gap: 16px; height: var(--header-h); }
 
-/* v2 — 루비 스크롤 진행 바 (sticky 헤더 하단에 고정) */
+/* v3 — 루비 스크롤 진행 바 (sticky 헤더 하단에 고정 · 3px · 은은한 글로우) */
 .scroll-progress {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 5;
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 5;
   pointer-events: none; overflow: hidden;
 }
 .scroll-progress-bar {
-  display: block; height: 100%; width: 0%; border-radius: 0 2px 2px 0;
+  display: block; height: 100%; width: 0%; border-radius: 0 3px 3px 0;
   background: linear-gradient(90deg, #B91C1C 0%, var(--ruby) 45%, #E2333F 100%);
-  box-shadow: 0 0 10px rgba(220, 38, 38, .55);
+  box-shadow: 0 0 12px rgba(220, 38, 38, .72), 0 0 3px rgba(226, 51, 63, .85), 0 1px 5px rgba(220, 38, 38, .38);
   will-change: width;
 }
 
@@ -798,9 +798,11 @@ body.drawer-open { overflow: hidden; }
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ==========================================================================
-   MOTION LAYER (v2) — GPU PARALLAX · STAGGER REVEAL
+   MOTION LAYER (v3) — GPU PARALLAX 강화 · STAGGER REVEAL
    - JS(rAF 1회/프레임)가 [data-parallax]의 transform: translate3d(...)만 갱신
-   - 이미지 패럴랙스는 overflow:hidden 프레임 안에서 scale(1.1~1.14)로 여유를 둠
+   - 이미지 패럴랙스는 overflow:hidden 프레임 안에서 scale(1.10~1.18)로 여유를 둠
+   - v3: 데이터 진폭 2배 + 모바일 ×1.1 · PC ×1.0 → 모바일에서도 또렷하게 움직임
+     (이미지는 JS softLimit이 확대 여유 안에서 부드럽게 제한 → 빈틈·넘침 0)
    - prefers-reduced-motion 이면 JS가 인라인 transform을 지우고 CSS도 none 고정
    ========================================================================== */
 [data-parallax] { will-change: transform; }

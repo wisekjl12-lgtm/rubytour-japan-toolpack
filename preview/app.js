@@ -604,9 +604,12 @@
   }
 
   /* ==========================================================================
-     SCROLL EFFECTS (v2) — 루비 진행 바 · GPU 패럴랙스 · 스태거 리빌
+     SCROLL EFFECTS (v3) — 루비 진행 바 · GPU 패럴랙스 강화 · 스태거 리빌
      - scroll 리스너는 passive, 프레임당 requestAnimationFrame 1회만 실행
      - [data-parallax] 요소의 transform: translate3d(...) 만 갱신 (reflow 없음)
+     - v3: 모바일 감쇠(×0.55) 제거 → 모바일 ×1.1 · PC ×1.0 (데이터 진폭은 v2의 2배)
+     - 확대(scale)된 사진은 프레임(overflow:hidden) 안에서 확대 여유를 넘지 않도록
+       softLimit(무릎형 소프트 리밋)으로 부드럽게 감속 → 빈틈·튐 없음
      - prefers-reduced-motion: reduce → 패럴랙스 정지 (transform 제거)
      ========================================================================== */
   var revealObserver = null;
@@ -633,12 +636,26 @@
         el: el,
         top: docTop(el),
         h: el.offsetHeight || 1,
+        w: el.offsetWidth || 1,
         ampY: num(el.dataset.pY, 0),
         ampX: num(el.dataset.pX, 0),
         scale: num(el.dataset.pScale, 1),
         rot: num(el.dataset.pRot, 0)
       });
     });
+  }
+
+  /* 확대(scale)된 사진이 프레임 밖으로 드러나지 않도록 이동량을 확대 여유(lim) 안에서
+     부드럽게 잠근다. lim의 72%까지는 그대로 움직이고, 그 이후는 tanh 곡선으로 한계에
+     점근 → 딱 멈추는 느낌 없이 실키하게 감속(빈틈 0). */
+  function softLimit(v, lim) {
+    if (!(lim > 0)) return v;
+    var a = Math.abs(v);
+    var knee = lim * 0.72;
+    if (a <= knee) return v;
+    var span = lim - knee;
+    var out = knee + span * Math.tanh((a - knee) / span);
+    return v < 0 ? -out : out;
   }
 
   function updateScrollFrame() {
@@ -654,7 +671,8 @@
 
     // 2) 패럴랙스 레이어
     var reduced = motionReduced();
-    var factor = (window.innerWidth || 1440) <= 768 ? 0.55 : 1; // 모바일은 진폭 55%
+    // v3: 모바일 감쇠(0.55) 제거 — 모바일은 ×1.1, PC·태블릿은 ×1.0
+    var factor = (window.innerWidth || 1440) <= 768 ? 1.1 : 1;
     var vc = sy + vh / 2;
     for (var i = 0; i < parallaxItems.length; i++) {
       var it = parallaxItems[i];
@@ -664,6 +682,13 @@
       if (p > 1) p = 1; else if (p < -1) p = -1;
       var tx = p * it.ampX * factor;
       var ty = p * it.ampY * factor;
+      if (it.scale > 1) {
+        // 프레임(overflow:hidden) 안에서 확대된 사진이 드러나지 않을 최대 이동 여유(1px 안전 여유)
+        var freeY = (it.scale - 1) * 0.5 * it.h - 1;
+        var freeX = (it.scale - 1) * 0.5 * it.w - 1;
+        tx = softLimit(tx, freeX);
+        ty = softLimit(ty, freeY);
+      }
       var tr = 'translate3d(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px, 0)';
       if (it.scale !== 1) tr += ' scale(' + it.scale + ')';
       if (it.rot) tr += ' rotate(' + (p * it.rot * factor).toFixed(3) + 'deg)';
